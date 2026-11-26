@@ -75,6 +75,16 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         userAgent: ["Amazonbot", "Baiduspider", "Bytespider"],
         disallow: "/",
       },
+      // Meta's training/indexing crawler. Unlike facebookexternalhit (which
+      // generates link previews) and meta-externalfetcher (user-triggered
+      // fetches), blocking this one does not cost us social previews. It has
+      // been hammering /blogs roughly every 2s. Named groups do not inherit
+      // from `*`, so this needs its own explicit disallow. The Vercel firewall
+      // rule is the enforcement, since this crawler can ignore robots.txt.
+      {
+        userAgent: ["meta-externalagent", "meta-webindexer"],
+        disallow: "/",
+      },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
     host: siteUrl,
