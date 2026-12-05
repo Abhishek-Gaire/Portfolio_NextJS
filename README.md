@@ -6,7 +6,9 @@ to Vercel.
 
 Live at **[abhishekgaire.com.np](https://abhishekgaire.com.np)**. A second route
 (`/`) on the **typeshala.abhishekgaire.com.np** subdomain serves the landing page for
-Typeshala, a separate open-source typing tutor — see [Split-domain hosting](#split-domain-hosting).
+Typeshala, a separate open-source typing tutor, and a third on
+**10mahra.abhishekgaire.com.np** serves 10 Mahra (landing/downloads + privacy policy) —
+see [Split-domain hosting](#split-domain-hosting).
 
 ---
 
@@ -69,6 +71,7 @@ and in **Vercel → Settings → Environment Variables**.
 |---|---|---|
 | `NEXT_PUBLIC_PORTFOLIO_URL` | `NEXT_PUBLIC_SITE_URL` or `https://abhishekgaire.com.np` | Portfolio origin. Takes precedence over `NEXT_PUBLIC_SITE_URL` for cross-site links. |
 | `NEXT_PUBLIC_TYPESHala_SITE_URL` | `https://typeshala.abhishekgaire.com.np` | Note the lowercase `s` in `TYPESHala` — easy to typo, and a typo silently falls back to the default. |
+| `NEXT_PUBLIC_10MAHRA_SITE_URL` | `https://10mahra.abhishekgaire.com.np` | Optional override for the 10 Mahra subdomain origin (canonical for `/10mahra` and `/10mahra/privacy-policy`). |
 | `UPSTASH_REDIS_REST_URL` | — | With the token below, enables distributed rate limiting on the contact form. |
 | `UPSTASH_REDIS_REST_TOKEN` | — | Without both, rate limiting falls back to a per-instance `Map` that resets on redeploy. |
 | `GITHUB_TOKEN` | — | Server-only PAT. Raises the GitHub Releases API quota from 60/hr to 5,000/hr for the Typeshala download page. |
@@ -95,6 +98,8 @@ redirecting `http://localhost` to `https://`.
 /admin/tags            Tag CMS
 /admin/notifications   Inbox for contact-form submissions
 /typeshala             Product landing page (served on the subdomain)
+/10mahra                10 Mahra landing page (served on the subdomain; downloads will live here)
+/10mahra/privacy-policy 10 Mahra privacy policy (canonical: 10mahra.abhishekgaire.com.np/privacy-policy)
 
 /robots.txt  /sitemap.xml  /opengraph-image
 ```
@@ -163,10 +168,22 @@ restricted to plain string operations, no Node APIs.
 - On the Typeshala subdomain, `/` is **rewritten** to `/typeshala`, and every other
   page route is **redirected** to the same path on `PORTFOLIO_URL` so visitors never
   get stranded on a page that doesn't exist there.
+- On the 10 Mahra subdomain (`10mahra.abhishekgaire.com.np`), `/` is rewritten to
+  `/10mahra` and `/privacy-policy` to `/10mahra/privacy-policy`; every other page
+  route redirects to `PORTFOLIO_URL` the same way. Paths containing a `.` (download
+  files) are not redirected, so a future download can be served from this subdomain.
 - Cross-subdomain links must be **absolute** — a relative `/` would stay on the
-  current subdomain. `lib/site-urls.ts` is the single source of truth for both origins.
+  current subdomain. `lib/site-urls.ts` is the single source of truth for all origins
+  (`isTypeshalaHost` / `isMahraHost`). Links *within* the 10 Mahra site are relative
+  on its subdomain and absolute elsewhere — see `MahraChrome`'s `mahraHrefs()`.
 
-Localhost and preview deployments are unaffected.
+Localhost and preview deployments are unaffected. To use the new subdomain in
+production, add `10mahra.abhishekgaire.com.np` as a domain on the Vercel project
+(DNS is handled by the domain registrar / Vercel — nothing in this repo provisions it).
+
+The 10 Mahra privacy policy text lives in `lib/mahra-content.ts`, ported from
+`~/Desktop/NepaliCardGame/PRIVACY_POLICY.md` — keep the two in sync when the policy
+changes (and bump `MAHRA_PRIVACY_LAST_UPDATED` with it).
 
 ### Sanitization — two layers
 

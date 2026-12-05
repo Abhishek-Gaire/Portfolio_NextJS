@@ -5,12 +5,22 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import AppShell from "../components/AppShell";
-import { TYPESHala_SITE_URL, isTypeshalaHost } from "../lib/site-urls";
+import {
+  TEN_MAHRA_SITE_URL,
+  TYPESHala_SITE_URL,
+  isMahraHost,
+  isTypeshalaHost,
+} from "../lib/site-urls";
 import {
   TYPESHALA_DESCRIPTION,
   TYPESHALA_DEVANAGARI,
   TYPESHALA_NAME,
 } from "../lib/typeshala-content";
+import {
+  MAHRA_DESCRIPTION,
+  MAHRA_DEVANAGARI,
+  MAHRA_NAME,
+} from "../lib/mahra-content";
 
 const spaceGrotesk = localFont({
   src: [
@@ -103,14 +113,16 @@ export default async function RootLayout({
   const nonce = (await headers()).get("x-nonce") ?? "";
   const host = (await headers()).get("host") ?? "";
   const onTypeshala = isTypeshalaHost(host);
+  const onMahra = isMahraHost(host);
   /*
-   * One app, two sites. The portfolio's WebSite block used to render on the
+   * One app, three sites. The portfolio's WebSite block used to render on the
    * Typeshala route too, telling crawlers that the product page belonged to an
    * entity called "Abhishek Gaire Portfolio" at www.abhishekgaire.com.np with a
-   * blog search box — three wrong facts in one script tag. The Typeshala side
-   * gets its own WebSite entry instead. It carries no SearchAction on purpose:
-   * the product page has no search to describe, and an action that points at
-   * the portfolio's blog search would be the same category of lie.
+   * blog search box — three wrong facts in one script tag. Each product
+   * subdomain gets its own WebSite entry instead. They carry no SearchAction
+   * on purpose: the product pages have no search to describe, and an action
+   * that points at the portfolio's blog search would be the same category
+   * of lie.
    */
   const websiteJsonLd = onTypeshala
     ? {
@@ -122,14 +134,24 @@ export default async function RootLayout({
         description: TYPESHALA_DESCRIPTION,
         inLanguage: ["en", "ne"],
       }
-    : {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: siteName,
-        url: siteUrl,
-        description: defaultDescription,
-        inLanguage: "en",
-      };
+    : onMahra
+      ? {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: MAHRA_NAME,
+          alternateName: MAHRA_DEVANAGARI,
+          url: TEN_MAHRA_SITE_URL,
+          description: MAHRA_DESCRIPTION,
+          inLanguage: ["en", "ne"],
+        }
+      : {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: siteName,
+          url: siteUrl,
+          description: defaultDescription,
+          inLanguage: "en",
+        };
 
   return (
     <html
@@ -156,7 +178,9 @@ export default async function RootLayout({
         <noscript>
           <style>{`.reveal-hidden{opacity:1 !important}`}</style>
         </noscript>
-        <AppShell isTypeshalaHost={onTypeshala}>{children}</AppShell>
+        <AppShell isTypeshalaHost={onTypeshala} isMahraHost={onMahra}>
+          {children}
+        </AppShell>
       </body>
     </html>
   );

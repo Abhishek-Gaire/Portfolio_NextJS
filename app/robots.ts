@@ -3,19 +3,24 @@ import { headers } from "next/headers";
 
 import {
   PORTFOLIO_URL,
+  TEN_MAHRA_SITE_URL,
   TYPESHala_SITE_URL,
+  isMahraHost,
   isTypeshalaHost,
 } from "@/lib/site-urls";
 
 /**
- * One app serves both hosts, so this file answers for whichever one asked.
- * `metadataBase` and the sitemap pointer in app/typeshala/layout.tsx are already
- * subdomain-aware; a robots.txt that pointed at the portfolio's sitemap while the
- * typeshala subdomain served it would tell a crawler the two were one site.
+ * One app serves all three hosts, so this file answers for whichever one
+ * asked. `metadataBase` and the sitemap pointer in app/typeshala/layout.tsx
+ * (and app/10mahra/layout.tsx) are already subdomain-aware; a robots.txt
+ * that pointed at the portfolio's sitemap while a product subdomain served
+ * it would tell a crawler the two were one site.
  */
-async function currentHostIsTypeshala(): Promise<boolean> {
+async function currentHostKind(): Promise<"portfolio" | "typeshala" | "mahra"> {
   const host = (await headers()).get("host");
-  return isTypeshalaHost(host);
+  if (isTypeshalaHost(host)) return "typeshala";
+  if (isMahraHost(host)) return "mahra";
+  return "portfolio";
 }
 
 /**
@@ -52,23 +57,29 @@ const AI_CRAWLER_GROUPS: string[][] = [
 const PORTFOLIO_DISALLOW = ["/admin", "/admin/*", "/login", "/api/", "/blogs?"];
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
-  const onTypeshala = await currentHostIsTypeshala();
-  const siteUrl = onTypeshala ? TYPESHala_SITE_URL : PORTFOLIO_URL;
+  const hostKind = await currentHostKind();
+  const siteUrl =
+    hostKind === "typeshala"
+      ? TYPESHala_SITE_URL
+      : hostKind === "mahra"
+        ? TEN_MAHRA_SITE_URL
+        : PORTFOLIO_URL;
+  // The product subdomains have no admin, login or API surface of their
+  // own (proxy.ts redirects those routes to the portfolio), so the
+  // portfolio disallow list applies only on the portfolio host.
+  const onProductSubdomain = hostKind !== "portfolio";
 
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: onTypeshala
-          ? // The Typeshala page has no admin, login or API surface of its own.
-            []
-          : PORTFOLIO_DISALLOW,
+        disallow: onProductSubdomain ? [] : PORTFOLIO_DISALLOW,
       },
       ...AI_CRAWLER_GROUPS.map((group) => ({
         userAgent: group,
         allow: "/",
-        disallow: onTypeshala ? [] : PORTFOLIO_DISALLOW,
+        disallow: onProductSubdomain ? [] : PORTFOLIO_DISALLOW,
       })),
       // Crawlers that were hitting /blogs filter URLs ~20k times a day.
       {

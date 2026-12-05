@@ -13,17 +13,26 @@ type AppShellProps = {
   children: ReactNode;
   /** True when served from typeshala.abhishekgaire.com.np (computed server-side in root layout). */
   isTypeshalaHost?: boolean;
+  /** True when served from 10mahra.abhishekgaire.com.np (computed server-side in root layout). */
+  isMahraHost?: boolean;
 };
 
-export default function AppShell({ children, isTypeshalaHost = false }: AppShellProps) {
+export default function AppShell({ children, isTypeshalaHost = false, isMahraHost = false }: AppShellProps) {
   const pathname = usePathname();
   const isAuthRoute = pathname === "/login" || pathname.startsWith("/admin");
   const isStandaloneRoute =
-    pathname === "/typeshala" || pathname.startsWith("/typeshala/");
-  // On the typeshala subdomain, "/" is rewritten to "/typeshala" but the
-  // visible pathname stays "/", so hide the portfolio chrome there too.
-  const isTypeshalaRoot = isTypeshalaHost && pathname === "/";
-  const hideChrome = isAuthRoute || isStandaloneRoute || isTypeshalaRoot;
+    pathname === "/typeshala" ||
+    pathname.startsWith("/typeshala/") ||
+    pathname === "/10mahra" ||
+    pathname.startsWith("/10mahra/");
+  // On the typeshala/10mahra subdomains, "/" is rewritten to the product
+  // route but the visible pathname stays "/", so hide the portfolio
+  // chrome there too. (10 Mahra's /privacy-policy rewrite keeps its
+  // visible pathname, and the /10mahra/privacy-policy route itself is
+  // already covered by isStandaloneRoute.)
+  const isProductSubdomainRoot =
+    (isTypeshalaHost || isMahraHost) && pathname === "/";
+  const hideChrome = isAuthRoute || isStandaloneRoute || isProductSubdomainRoot;
 
   return (
     <>

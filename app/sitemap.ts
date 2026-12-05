@@ -3,21 +3,24 @@ import { headers } from "next/headers";
 
 import {
   PORTFOLIO_URL,
+  TEN_MAHRA_SITE_URL,
   TYPESHala_SITE_URL,
+  isMahraHost,
   isTypeshalaHost,
 } from "@/lib/site-urls";
+import { MAHRA_PRIVACY_LAST_UPDATED } from "@/lib/mahra-content";
 import { getSupabaseServerClient } from "../lib/supabase/server";
 
 /**
- * Two sitemaps out of one route handler, because proxy.ts serves this app on
- * both the portfolio domain and the typeshala subdomain.
+ * Three sitemaps out of one route handler, because proxy.ts serves this app
+ * on the portfolio domain and both product subdomains.
  *
- * The portfolio sitemap lists the portfolio's pages plus the Typeshala landing
- * page at its own canonical subdomain URL — the `/typeshala` route here is the
- * same page, but the copy people share, and the one with the keyword in the
- * domain, is the subdomain. The Typeshala sitemap lists only that page: the
- * subdomain redirects every other route to the portfolio, so listing anything
- * else would be a sitemap of 301s.
+ * The portfolio sitemap lists the portfolio's pages plus each product page
+ * at its own canonical subdomain URL — the `/typeshala` (and `/10mahra`)
+ * routes here are the same pages, but the copies people share, and the ones
+ * with the keyword in the domain, are the subdomains. Each product sitemap
+ * lists only its own pages: the subdomains redirect every other route to
+ * the portfolio, so listing anything else would be a sitemap of 301s.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const host = (await headers()).get("host");
@@ -30,6 +33,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: now,
         changeFrequency: "weekly",
         priority: 1,
+      },
+    ];
+  }
+
+  if (isMahraHost(host)) {
+    return [
+      {
+        url: TEN_MAHRA_SITE_URL,
+        lastModified: now,
+        changeFrequency: "weekly",
+        priority: 1,
+      },
+      {
+        // The policy's own "Last updated" date, not `now`: this page changes
+        // only when the policy changes, and stamping it weekly would claim
+        // otherwise.
+        url: `${TEN_MAHRA_SITE_URL}/privacy-policy`,
+        lastModified: new Date(MAHRA_PRIVACY_LAST_UPDATED),
+        changeFrequency: "yearly",
+        priority: 0.5,
       },
     ];
   }
@@ -74,6 +97,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      // Canonical home of the 10 Mahra landing page, for the same reason as
+      // the Typeshala entry above — not `${PORTFOLIO_URL}/10mahra`.
+      url: TEN_MAHRA_SITE_URL,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      // Canonical home of the 10 Mahra privacy policy. App stores and
+      // reviewers follow this URL, so it belongs in a sitemap a crawler
+      // (or a reviewer) signing-posted from the portfolio can find.
+      url: `${TEN_MAHRA_SITE_URL}/privacy-policy`,
+      lastModified: new Date(MAHRA_PRIVACY_LAST_UPDATED),
+      changeFrequency: "yearly",
+      priority: 0.5,
     },
   ];
 
