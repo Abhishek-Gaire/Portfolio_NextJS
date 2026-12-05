@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { BentoCard } from "@/components/primitives/BentoCard";
@@ -45,9 +46,17 @@ export async function MahraTopNav() {
     <header className="sticky top-0 z-50 border-b border-line bg-[rgba(10,10,12,0.72)] backdrop-blur-[14px] pt-[env(safe-area-inset-top,0px)]">
       <div className="mx-auto flex w-full max-w-shell items-center justify-between gap-4 px-6 py-4">
         <a href={homeHref} className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-control border border-accent-line bg-accent-soft font-mono text-[13px] font-semibold text-accent">
-            10
-          </span>
+          {/* The app icon itself (assets/icons/web/favicon.svg), not a text
+              monogram — it is already rounded in the artwork. */}
+          <Image
+            src="/10mahra/icon.svg"
+            alt=""
+            aria-hidden
+            width={38}
+            height={38}
+            unoptimized
+            className="h-9.5 w-9.5 shrink-0 rounded-control"
+          />
           <strong className="truncate text-[15px] font-semibold text-hi">
             {MAHRA_NAME}
           </strong>

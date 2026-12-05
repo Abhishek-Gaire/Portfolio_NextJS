@@ -72,6 +72,22 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  /*
+    The app's own web icons (copied from NepaliCardGame/assets/icons/web/:
+    favicon.svg → icon.svg, favicon-32.png, apple-touch-icon.png).
+    Declaring `icons` here replaces the root layout's whole `icons` object
+    rather than merging with it, so `apple` has to be restated — omitting
+    it silently drops the apple-touch-icon from these pages, same gotcha
+    as app/typeshala/layout.tsx. The privacy-policy page inherits these
+    (it does not redefine `icons`).
+  */
+  icons: {
+    icon: [
+      { url: "/10mahra/icon.svg", type: "image/svg+xml" },
+      { url: "/10mahra/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/10mahra/apple-touch-icon.png" }],
+  },
 };
 
 export default function MahraLayout({

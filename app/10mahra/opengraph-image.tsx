@@ -15,18 +15,17 @@ export const contentType = "image/png";
  * Devanagari coverage, so दस would render as empty boxes. The Devanagari
  * name is in the title tag and the visible h1, where it is indexed.
  */
-const CREAM = "#fbf4e7";
-const GOLD = "#f2c14e";
+const CREAM = "#FBF7EE";
 
 export default async function Image() {
   return new ImageResponse(
     (
       <div
         style={{
-          // Deep green felt-and-gold table palette: recognisable as a card
-          // game at a glance, and distinct from both the portfolio's near-
-          // black/teal and Typeshala's crimson/cream.
-          background: "#14532d",
+          // The app icon's palette (NepaliCardGame/assets/icons: crimson
+          // field, cream disc), so the card is recognisable as the product
+          // and distinct from the portfolio's near-black/teal.
+          background: "#A80E29",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -41,7 +40,7 @@ export default async function Image() {
               fontSize: 26,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: GOLD,
+              color: CREAM,
               fontFamily: "sans-serif",
             }}
           >
@@ -120,7 +119,7 @@ export default async function Image() {
               alignItems: "center",
               gap: 14,
               fontSize: 24,
-              color: GOLD,
+              color: CREAM,
               fontFamily: "monospace",
             }}
           >
