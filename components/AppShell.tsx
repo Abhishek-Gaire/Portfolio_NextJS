@@ -25,14 +25,18 @@ export default function AppShell({ children, isTypeshalaHost = false, isMahraHos
     pathname.startsWith("/typeshala/") ||
     pathname === "/10mahra" ||
     pathname.startsWith("/10mahra/");
-  // On the typeshala/10mahra subdomains, "/" is rewritten to the product
-  // route but the visible pathname stays "/", so hide the portfolio
-  // chrome there too. (10 Mahra's /privacy-policy rewrite keeps its
-  // visible pathname, and the /10mahra/privacy-policy route itself is
-  // already covered by isStandaloneRoute.)
-  const isProductSubdomainRoot =
-    (isTypeshalaHost || isMahraHost) && pathname === "/";
-  const hideChrome = isAuthRoute || isStandaloneRoute || isProductSubdomainRoot;
+  // On the product subdomains, proxy.ts rewrites the visible path to the
+  // product route, but usePathname() still reports the *visible*
+  // (pre-rewrite) pathname — verified: on 10mahra.* /privacy-policy it
+  // returns "/privacy-policy", not "/10mahra/privacy-policy", so neither
+  // isStandaloneRoute nor a "/"-only check hides the portfolio chrome
+  // there (it rendered above MahraTopNav: two stacked navs). Typeshala
+  // has no second rewritten route, so its "/" case was sufficient.
+  const isProductSubdomainRoute =
+    (isTypeshalaHost && pathname === "/") ||
+    (isMahraHost && (pathname === "/" || pathname === "/privacy-policy"));
+  const hideChrome =
+    isAuthRoute || isStandaloneRoute || isProductSubdomainRoute;
 
   return (
     <>
