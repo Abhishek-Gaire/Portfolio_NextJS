@@ -14,11 +14,11 @@
  *   Nepali trick-taking game for four players; first team to capture three
  *   tens wins).
  *
- * Nothing about downloads is claimed here yet. There is no published APK /
- * installer URL to link to, so the landing page says downloads will be
- * published on this subdomain instead of pointing at a guessed URL. When a
- * real download path exists, add it here and render it — do not hardcode a
- * URL in the page.
+ * Downloads are not claimed here at all: the landing page fetches the
+ * latest GitHub release server-side (app/10mahra/_lib/release.ts, same
+ * pattern as Typeshala) and renders its assets, so no download URL is ever
+ * hardcoded in a page or in this file. GitLab is the source of truth and
+ * GitHub its CI mirror, exactly as with Typeshala.
  */
 
 import { CONTACT_EMAIL } from "./site-urls";
@@ -34,6 +34,30 @@ export const MAHRA_PACKAGE_ID = "com.nepalimahra.game";
 
 export const MAHRA_AUTHOR = "Abhishek Gaire";
 export const MAHRA_AUTHOR_URL = "https://www.abhishekgaire.com.np";
+
+/** GitLab is the source of truth; GitHub is a CI mirror that carries releases. */
+export const MAHRA_REPO_URL = "https://gitlab.com/abhishek_gaire/10mahara";
+export const MAHRA_GITHUB_URL = "https://github.com/Abhishek-Gaire/10Mahra";
+
+/**
+ * The app's first public release (v1.0.0 on the GitHub mirror). This is the
+ * `datePublished` in the JSON-LD — it moves only if the app is ever
+ * re-released under a new name, which is to say never. The *latest* release
+ * date comes from the GitHub API at render time instead; see getReleaseMeta
+ * in app/10mahra/layout.tsx.
+ */
+export const MAHRA_DATE_PUBLISHED = "2026-12-07";
+
+/**
+ * One line, for the `featureList` in the JSON-LD. Schema.org wants a single
+ * text value here rather than an array, so this stays a string even though it
+ * reads like a list.
+ */
+export const MAHRA_FEATURE_LIST =
+  "Four-player local multiplayer over Wi-Fi or Bluetooth, no accounts, no ads or tracking, works on your local network";
+
+/** Every platform a release ships builds for. Keep in sync with types/mahra.ts. */
+export const MAHRA_PLATFORMS = "Android, Windows, macOS, Linux";
 
 /**
  * `dateModified` for the privacy policy (PRIVACY_POLICY.md: "Last updated:

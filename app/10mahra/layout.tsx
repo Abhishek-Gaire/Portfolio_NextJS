@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 
 import { TEN_MAHRA_SITE_URL } from "@/lib/site-urls";
 import {
   MAHRA_AUTHOR,
   MAHRA_AUTHOR_URL,
+  MAHRA_DATE_PUBLISHED,
   MAHRA_DESCRIPTION,
+  MAHRA_DEVANAGARI,
+  MAHRA_FEATURE_LIST,
+  MAHRA_GITHUB_URL,
   MAHRA_KEYWORDS,
   MAHRA_NAME,
+  MAHRA_PACKAGE_ID,
+  MAHRA_PLATFORMS,
+  MAHRA_REPO_URL,
 } from "@/lib/mahra-content";
+import { fetchLatestRelease } from "./_lib/release";
 import {
   MahraFooter,
   MahraTopNav,
@@ -32,6 +41,11 @@ import {
  *
  * The privacy-policy page exports its own metadata (canonical
  * `/privacy-policy`, title.absolute), which replaces this default.
+ *
+ * The SoftwareApplication JSON-LD below is emitted here, for both pages —
+ * it describes the app the privacy policy is about, so it is true on either
+ * page — and its version/download fields are read from the release API
+ * rather than hardcoded, mirroring app/typeshala/layout.tsx.
  */
 export const metadata: Metadata = {
   metadataBase: new URL(TEN_MAHRA_SITE_URL),
@@ -90,13 +104,98 @@ export const metadata: Metadata = {
   },
 };
 
-export default function MahraLayout({
+/**
+ * The version and download URL are read from the release API rather than
+ * hardcoded, so the structured data goes stale the day a new tag ships instead
+ * of quietly lying until someone remembers to edit it.
+ *
+ * Returns null when GitHub cannot be reached, and the caller then omits the
+ * fields entirely — an absent `softwareVersion` is a weaker signal, a wrong one
+ * is a rich-result penalty.
+ */
+async function getReleaseMeta() {
+  const { data, failed } = await fetchLatestRelease();
+  if (failed || !data) return null;
+
+  // published_at arrives as full ISO ("2026-12-07T…Z"); schema.org wants the
+  // calendar date. toISOString is UTC-based, and GitHub timestamps are UTC, so
+  // slicing is exact rather than timezone-adjacent.
+  const publishedAt = data.published_at
+    ? new Date(data.published_at).toISOString().slice(0, 10)
+    : null;
+
+  return {
+    version: data.tag_name.replace(/^v/, ""),
+    downloadUrl: data.html_url,
+    publishedAt,
+  };
+}
+
+export default async function MahraLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // proxy.ts stamps x-nonce on the subdomain rewrite response and re-sets the
+  // CSP on it, so this script tag can execute. Do not drop the attribute.
+  const nonce = (await headers()).get("x-nonce") ?? "";
+  const release = await getReleaseMeta();
+
+  const softwareJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: MAHRA_NAME,
+    alternateName: MAHRA_DEVANAGARI,
+    url: TEN_MAHRA_SITE_URL,
+    applicationCategory: "GameApplication",
+    operatingSystem: MAHRA_PLATFORMS,
+    description: MAHRA_DESCRIPTION,
+    inLanguage: ["en", "ne"],
+    ...(release
+      ? {
+          softwareVersion: release.version,
+          downloadUrl: release.downloadUrl,
+          // First public release, fixed; latest release date, live. Swapping
+          // them — a moving datePublished or a stale dateModified — is the
+          // mistake this split exists to prevent. A null dateModified would
+          // serialise as `"dateModified": null`, which reads as a claim that
+          // the app was never modified, so it is omitted instead of nulled.
+          ...(release.publishedAt
+            ? { dateModified: release.publishedAt }
+            : null),
+        }
+      : null),
+    datePublished: MAHRA_DATE_PUBLISHED,
+    featureList: MAHRA_FEATURE_LIST,
+    // Free, stated rather than implied. `offers` is what makes the price
+    // legible to a shopping-style result, and `isAccessibleForFree` is the
+    // flag Google reads for "no cost".
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    isAccessibleForFree: true,
+    identifier: MAHRA_PACKAGE_ID,
+    author: {
+      "@type": "Person",
+      name: MAHRA_AUTHOR,
+      url: MAHRA_AUTHOR_URL,
+    },
+    codeRepository: MAHRA_REPO_URL,
+    // The GitHub mirror, kept as an explicit link rather than left implicit:
+    // it is where the installers actually live.
+    sameAs: [MAHRA_REPO_URL, MAHRA_GITHUB_URL],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+      />
       <MahraTopNav />
       {children}
       <MahraFooter />
