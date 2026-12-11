@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/primitives/Breadcrumb";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import BlogContent from "../../../components/blog/BlogContent";
 import BlogTagContent from "../../../components/blog/BlogTagContent";
 import ShareButtons from "../../../components/blog/ShareButtons";
@@ -64,7 +65,10 @@ function isUuid(value: string) {
   );
 }
 
-async function fetchPostBySlug(slug: string) {
+// cache() memoizes per request: generateMetadata and the page both call
+// fetchPostBySlug(slug), and Supabase-js queries are not fetch()-memoized, so
+// without this each request paid two identical DB round trips.
+const fetchPostBySlug = cache(async (slug: string) => {
   const supabase = getSupabaseServerClient();
 
   if (!slug) {
@@ -82,7 +86,7 @@ async function fetchPostBySlug(slug: string) {
   }
 
   return (data ?? null) as BlogPost | null;
-}
+});
 
 async function fetchRelatedPosts(currentId: string, tags: Tag[]) {
   const supabase = getSupabaseServerClient();
@@ -358,7 +362,7 @@ export default async function BlogDetailPage({
                   className="group/prev flex max-w-[45%] items-center gap-2.5 text-low transition-colors duration-200 hover:text-accent"
                 >
                   <ChevronLeft
-                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/prev:-translate-x-[3px]"
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/prev:-translate-x-0.75"
                     aria-hidden="true"
                   />
                   <span className="min-w-0">
@@ -383,7 +387,7 @@ export default async function BlogDetailPage({
                     </span>
                   </span>
                   <ChevronRight
-                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/next:translate-x-[3px]"
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/next:translate-x-0.75"
                     aria-hidden="true"
                   />
                 </Link>

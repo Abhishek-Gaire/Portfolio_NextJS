@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 
 import ProjectDetail from "@/components/projects/ProjectDetail";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
@@ -10,7 +11,10 @@ type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-async function fetchProject(slug: string): Promise<Project | null> {
+// cache() memoizes per request: generateMetadata and the page both call
+// fetchProject(slug), and Supabase-js queries are not fetch()-memoized, so
+// without this each request paid two identical DB round trips.
+const fetchProject = cache(async (slug: string): Promise<Project | null> => {
   if (!slug) {
     return null;
   }
@@ -27,7 +31,7 @@ async function fetchProject(slug: string): Promise<Project | null> {
   }
 
   return (data as Project | null) ?? null;
-}
+});
 
 export async function generateMetadata({
   params,
@@ -96,7 +100,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
    *
    * `main` is here rather than inside ProjectDetail, matching every other route
    * in the app. The pair reads once per request: generateMetadata and the page
-   * both call fetchProject, which is a single indexed lookup on the slug.
+   * both call the cache()-wrapped fetchProject, a single indexed lookup on
+   * the slug.
    */
   const jsonLd = {
     "@context": "https://schema.org",
