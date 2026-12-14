@@ -112,10 +112,10 @@ export default async function MahraPrivacyPolicyPage() {
         <article className="max-w-3xl">
           <Reveal>
             <Eyebrow>{MAHRA_NAME} · Privacy Policy</Eyebrow>
-            <h1 className="mt-4 text-display font-bold text-hi">
+            <h1 className="mt-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
               Privacy Policy — {MAHRA_NAME}
             </h1>
-            <p className="mt-4 font-mono text-caption text-low">
+            <p className="mt-4 font-mono text-xs text-low">
               App: {MAHRA_NAME} (<span lang="ne">{MAHRA_DEVANAGARI}</span>) ·{" "}
               <code>{MAHRA_PACKAGE_ID}</code>
               <br />
@@ -124,7 +124,7 @@ export default async function MahraPrivacyPolicyPage() {
           </Reveal>
 
           <Reveal delay={80}>
-            <div className="mt-8 space-y-4 text-lede leading-[1.65] text-mid">
+            <div className="mt-8 space-y-4 text-base leading-relaxed text-mid">
               <p>
                 {MAHRA_NAME} is a Nepali card game played with friends on the
                 same Wi-Fi network. It does not require an account and it does
@@ -142,25 +142,25 @@ export default async function MahraPrivacyPolicyPage() {
               >
                 <h2
                   id={`${section.id}-heading`}
-                  className="text-title font-bold text-hi"
+                  className="text-2xl font-semibold text-hi"
                 >
                   {section.heading}
                 </h2>
 
                 {"table" in section ? (
                   <div className="mt-5 overflow-x-auto rounded-card border border-line">
-                    <table className="w-full min-w-130 border-collapse text-left text-[13px] leading-[1.55]">
+                    <table className="w-full min-w-130 border-collapse text-left text-sm leading-relaxed">
                       <thead>
                         <tr className="border-b border-line bg-surface-2">
                           <th
                             scope="col"
-                            className="px-4 py-3 font-mono text-micro font-semibold tracking-widest text-low uppercase"
+                            className="px-4 py-3 font-mono text-xs font-semibold tracking-widest text-low uppercase"
                           >
                             Permission
                           </th>
                           <th
                             scope="col"
-                            className="px-4 py-3 font-mono text-micro font-semibold tracking-widest text-low uppercase"
+                            className="px-4 py-3 font-mono text-xs font-semibold tracking-widest text-low uppercase"
                           >
                             Why
                           </th>
@@ -187,7 +187,7 @@ export default async function MahraPrivacyPolicyPage() {
                     </table>
                   </div>
                 ) : section.id === "contact" ? (
-                  <p className="mt-4 text-lede leading-[1.65] text-mid">
+                  <p className="mt-4 text-base leading-relaxed text-mid">
                     Questions about this policy:{" "}
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
@@ -205,11 +205,11 @@ export default async function MahraPrivacyPolicyPage() {
                     */}
                     {section.paragraphs.map((paragraph, paragraphIndex) => (
                       <div key={paragraph}>
-                        <p className="mt-4 text-lede leading-[1.65] text-mid">
+                        <p className="mt-4 text-base leading-relaxed text-mid">
                           {paragraph}
                         </p>
                         {section.list && paragraphIndex === 0 ? (
-                          <ul className="mt-4 list-disc space-y-2 pl-6 text-lede leading-[1.65] text-mid marker:text-accent">
+                          <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-mid marker:text-accent">
                             {section.list.map((item) => (
                               <li key={item}>{item}</li>
                             ))}
