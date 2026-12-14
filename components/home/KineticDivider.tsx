@@ -51,7 +51,7 @@ export function KineticDivider() {
         paused={paused}
         className="mt-3 font-mono text-2xl tracking-tight text-mid sm:text-4xl"
       >
-        FULL-STACK DEVELOPER • PROBLEM SOLVER • AVAILABLE FOR HIRE •&nbsp;
+        FULL STACK DEVELOPER • PROBLEM SOLVER • AVAILABLE FOR HIRE •&nbsp;
       </ScrollVelocityRow>
     </ScrollVelocityContainer>
   );

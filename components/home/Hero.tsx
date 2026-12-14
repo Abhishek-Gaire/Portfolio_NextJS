@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight, FileText } from "lucide-react";
 
 import { Github, Linkedin, Twitter } from "@/components/icons";
 import { BentoCard } from "@/components/primitives/BentoCard";
@@ -19,6 +20,7 @@ const socials = [
     Icon: Linkedin,
   },
   { href: "https://x.com/GaireAbhishek44", label: "x.com/GaireAbhishek44", Icon: Twitter },
+  { href: RESUME_URL, label: "Download CV", Icon: FileText },
 ];
 
 const stats = [
@@ -44,35 +46,34 @@ export default function Hero() {
                   Available for new projects
                 </span>
 
-                <div className="mb-0.5 font-mono text-[15px] font-semibold text-accent">
-                  Full-Stack Developer
+                <div className="mb-0.5 font-mono text-sm font-semibold text-accent">
+                  Abhishek Gaire · Full-stack developer
                 </div>
 
                 {/* Raw HTML on purpose: this h1 pairs with the ProfilePage JSON-LD in
                     app/page.tsx and must stay in the server component's SSR payload, so
                     it can never move into HeroAnimated or any "use client" file. */}
-                <h1 className="mt-4 mb-3.5 text-display font-bold text-hi">
-                  Hi, I&apos;m Abhishek
-                  <br />
-                  Gaire.
+                <h1 className="mt-4 mb-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+                  Full-stack web products, built end to end.
                 </h1>
 
-                <p className="mb-6 max-w-measure-narrow text-mid text-lede">
-                  I create exceptional digital experiences that combine beautiful
-                  design with powerful functionality — specializing in modern web
-                  technologies and user-centered design, MERN stack end to end.
+                <p className="mb-6 max-w-[680px] text-base text-pretty text-mid">
+                  I design, build and ship the whole product: React and Next.js on
+                  the front, Node and Postgres behind it, kept fast under real
+                  traffic.
                 </p>
 
-                <div className="flex flex-wrap gap-2.5">
-                  <Button as={Link} href="/projects" variant="primary">
-                    Explore my projects
-                  </Button>
-                  <Button as="a" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-                    Download CV
-                  </Button>
-                  <Button as={Link} href="/contact">
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button as={Link} href="/contact" variant="primary">
                     Start a conversation
                   </Button>
+                  <Link
+                    href="/projects"
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-mid transition-colors duration-200 hover:text-accent"
+                  >
+                    Explore projects
+                    <ArrowRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
+                  </Link>
                 </div>
               </div>
 
@@ -134,7 +135,7 @@ export default function Hero() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/social flex items-center gap-2.5 rounded-control border border-transparent p-2.5 text-[13.5px] text-mid transition-colors duration-200 hover:border-line hover:bg-[rgba(255,255,255,0.02)] hover:text-hi"
+                  className="group/social flex items-center gap-2.5 rounded-control border border-transparent p-2.5 text-sm text-mid transition-colors duration-200 hover:border-line hover:bg-[rgba(255,255,255,0.02)] hover:text-hi"
                 >
                   <Icon
                     size={16}

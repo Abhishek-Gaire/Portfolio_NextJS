@@ -1,30 +1,37 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import FeaturedProjects from "../components/home/FeaturedProjects";
-import Hero from "../components/home/Hero";
-import Skills from "../components/home/Skills";
+
 import Architecture from "../components/home/Architecture";
 import ContactCta from "../components/home/ContactCta";
+import Faq from "../components/home/Faq";
+import FeaturedProjects from "../components/home/FeaturedProjects";
+import Hero from "../components/home/Hero";
+import Process from "../components/home/Process";
+import Skills from "../components/home/Skills";
+import TaglineReveal from "../components/home/TaglineReveal";
+import ValueProps from "../components/home/ValueProps";
 import { KineticDivider } from "@/components/home/KineticDivider";
+import { HOME_FAQ } from "@/lib/faq";
+
+const HOME_DESCRIPTION =
+  "Abhishek Gaire is a full-stack developer in Pokhara, Nepal. He designs, builds and ships web products end to end with React, Next.js, Node and PostgreSQL.";
 
 export const metadata: Metadata = {
   title: "Abhishek Gaire | Full Stack Developer",
-  description: "Full Stack Developer from Pokhara, Nepal. Explore projects, blogs...",
+  description: HOME_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Home | Abhishek Gaire",
-    description:
-      "Explore featured projects, latest blog posts, and contact details for Abhishek Gaire.",
+    description: HOME_DESCRIPTION,
     url: "/",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Home | Abhishek Gaire",
-    description:
-      "Explore featured projects, latest blog posts, and contact details for Abhishek Gaire.",
+    description: HOME_DESCRIPTION,
   },
 };
 
@@ -54,6 +61,21 @@ export default async function HomePage() {
     },
   };
 
+  // Built from the same array the accordion renders, so the schema can never
+  // describe an answer that is not on the page.
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HOME_FAQ.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  };
+
   return (
     <main className="min-h-screen">
       <script
@@ -62,11 +84,21 @@ export default async function HomePage() {
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <Hero />
+      <ValueProps />
+      <TaglineReveal />
+      <FeaturedProjects />
       <Skills />
       <Architecture />
       <KineticDivider />
-      <FeaturedProjects />
+      <Process />
+      <Faq />
       <ContactCta />
     </main>
   );
