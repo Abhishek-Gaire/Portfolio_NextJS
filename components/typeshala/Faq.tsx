@@ -33,15 +33,15 @@ export function TypeshalaFaq() {
 
         <dl className="grid gap-4 lg:grid-cols-2">
           {TYPESHALA_FAQ.map(({ question, answer }) => (
-            <BentoCard key={question} className="h-full p-5">
-              <dt className="mb-2 flex items-start gap-2.5 text-[15px] font-semibold text-hi">
+            <BentoCard key={question} className="h-full p-6">
+              <dt className="mb-2 flex items-start gap-2 text-base font-semibold text-hi">
                 <HelpCircle
                   aria-hidden="true"
                   className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                 />
                 <span>{question}</span>
               </dt>
-              <dd className="text-[13px] leading-[1.6] text-mid">{answer}</dd>
+              <dd className="text-sm leading-relaxed text-mid">{answer}</dd>
             </BentoCard>
           ))}
         </dl>

@@ -88,25 +88,25 @@ export function DownloadCard({
   return (
     <BentoCard
       interactive
-      className={cn("h-full p-5", showRecommended && "border-accent-line")}
+      className={cn("h-full p-6", showRecommended && "border-accent-line")}
     >
       <div className="flex h-full flex-col">
-        <div className="mb-4 flex items-start justify-between gap-2.5">
+        <div className="mb-4 flex items-start justify-between gap-2">
           <span
             aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-line bg-surface-2 text-[19px] leading-none"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-line bg-surface-2 text-xl leading-none"
           >
             {platform.icon}
           </span>
           {showRecommended ? (
-            <MonoTag accent className="mt-1.5">
+            <MonoTag accent className="mt-2">
               Recommended
             </MonoTag>
           ) : null}
         </div>
 
-        <h3 className="text-[15px] font-semibold text-hi">{platform.label}</h3>
-        <p className="mt-1.5 text-[13px] leading-[1.55] text-mid">
+        <h3 className="text-base font-semibold text-hi">{platform.label}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-mid">
           {platform.description}
         </p>
 
@@ -126,7 +126,7 @@ export function DownloadCard({
               href={downloadUrl!}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-[10.5px] text-accent transition-colors duration-200 hover:text-hi"
+              className="inline-flex items-center gap-1 font-mono text-xs text-accent transition-colors duration-200 hover:text-hi"
             >
               <ExternalLink className="h-3 w-3" />
               <span>Direct link</span>
@@ -189,7 +189,7 @@ export function DownloadCard({
         */}
         {isUnreleased ? (
           <div className="mt-auto pt-4">
-            <p className="flex items-start gap-1.5 text-[13px] leading-[1.55] text-low">
+            <p className="flex items-start gap-1.5 text-sm leading-relaxed text-low">
               <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>{platform.installInstructions}</span>
             </p>
@@ -204,13 +204,13 @@ export function DownloadCard({
         ) : null}
 
         {platform.installInstructions && hasDownload ? (
-          <details className="group/details mt-3.5 border-t border-line pt-3.5">
-            <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[13px] text-mid transition-colors duration-200 hover:text-hi">
+          <details className="group/details mt-4 border-t border-line pt-4">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm text-mid transition-colors duration-200 hover:text-hi">
               <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-open/details:rotate-180" />
               <span>Show install instructions</span>
             </summary>
-            <div className="mt-2.5 flex items-start gap-2">
-              <p className="min-w-0 flex-1 break-all rounded-control border border-line bg-code-bg p-3 font-mono text-caption leading-[1.7] text-mid">
+            <div className="mt-2 flex items-start gap-2">
+              <p className="min-w-0 flex-1 break-all rounded-control border border-line bg-code-bg p-3 font-mono text-xs leading-relaxed text-mid">
                 {platform.installInstructions}
               </p>
               <button

@@ -42,3 +42,5 @@ next-env.d.ts
 
 *GUIDE.md
 typeshala-seo-and-oss-discovery.md
+.agents/skills/
+skills-lock.json

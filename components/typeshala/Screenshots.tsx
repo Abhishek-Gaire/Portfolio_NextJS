@@ -41,7 +41,7 @@ export function TypeshalaScreenshots() {
             className="h-auto w-full rounded-tile bg-code-bg"
           />
         </BentoCard>
-        <p className="mt-3.5 text-[13px] leading-[1.6] text-low">
+        <p className="mt-4 text-sm leading-relaxed text-low">
           {first.caption}
         </p>
 
@@ -59,7 +59,7 @@ export function TypeshalaScreenshots() {
                 className="h-auto w-full rounded-tile bg-code-bg"
               />
             </BentoCard>
-            <figcaption className="mt-3.5 text-[13px] leading-[1.6] text-low">
+            <figcaption className="mt-4 text-sm leading-relaxed text-low">
               {shot.caption}
             </figcaption>
           </figure>

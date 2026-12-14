@@ -15,11 +15,11 @@ export function TypeshalaTopNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-[rgba(10,10,12,0.72)] backdrop-blur-[14px] pt-[env(safe-area-inset-top,0px)]">
       <div className="mx-auto flex w-full max-w-shell items-center justify-between gap-4 px-6 py-4">
-        <span className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-control border border-accent-line bg-accent-soft font-mono text-[13px] font-semibold text-accent">
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-accent-line bg-accent-soft font-mono text-sm font-semibold text-accent">
             T
           </span>
-          <strong className="truncate text-[15px] font-semibold text-hi">
+          <strong className="truncate text-base font-semibold text-hi">
             Typeshala
           </strong>
         </span>
@@ -55,7 +55,7 @@ export function TypeshalaFooter({ issuesUrl }: TypeshalaFooterProps) {
             Want to see more of my work?
           </h2>
 
-          <p className="mb-7 max-w-measure text-mid text-lede">
+          <p className="mb-7 max-w-[560px] text-base text-mid">
             Explore my portfolio for more projects, blog posts, and ways to get
             in touch.
           </p>
@@ -67,7 +67,7 @@ export function TypeshalaFooter({ issuesUrl }: TypeshalaFooterProps) {
         </div>
       </BentoCard>
 
-      <footer className="flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-[13px] text-low sm:flex-row">
+      <footer className="flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-sm text-low sm:flex-row">
         <p>
           &copy; {year} Abhishek Gaire. Typeshala is free and open source.
         </p>

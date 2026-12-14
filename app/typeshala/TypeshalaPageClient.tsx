@@ -3,7 +3,7 @@
 import {
   BarChart3,
   BookOpen,
-  Box,
+  Download,
   Gamepad2,
   Globe,
   HardDrive,
@@ -159,6 +159,13 @@ export default function TypeshalaPageClient({
   // Mobile visitors see the Mobile section first — their download at top.
   const mobileFirst = detectedOS === "android" || detectedOS === "ios";
   const platformAssets = latestRelease?.platformAssets ?? {};
+  // The in-page download anchor only exists when a release section rendered
+  // with assets. Otherwise the button goes to the GitHub releases page, where
+  // every published installer lives, so the primary CTA is never a dead link.
+  const downloadHref =
+    latestRelease && Object.keys(platformAssets).length > 0
+      ? "#downloads"
+      : `${githubRepoUrl}/releases`;
 
   const desktopSection = (
     <div className="mb-12">
@@ -212,7 +219,7 @@ export default function TypeshalaPageClient({
           <div className="mx-auto max-w-shell px-6">
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16">
               <div className="max-w-184">
-                <span className="inline-flex w-fit items-center gap-1.75 rounded-full border border-accent-line bg-accent-soft py-1.5 pl-2 pr-2.5 font-mono text-micro text-accent">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-accent-line bg-accent-soft px-3 py-1.5 font-mono text-xs text-accent">
                   <span className="animate-pulse-ring h-1.5 w-1.5 rounded-full bg-accent" />
                   Available for download
                 </span>
@@ -225,17 +232,15 @@ export default function TypeshalaPageClient({
                   screen readers switch voice rather than reading Devanagari with
                   an English voice.
                 */}
-                <h1 className="mt-5 mb-3.5 text-display font-bold text-hi">
+                <h1 className="mt-5 mb-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
                   {TYPESHALA_NAME}{" "}
-                  <span lang="ne" className="text-mid">
-                    ({TYPESHALA_DEVANAGARI})
-                  </span>
+                  <span lang="ne">({TYPESHALA_DEVANAGARI})</span>
                 </h1>
 
-                <p className="mb-4 max-w-measure-narrow text-mid text-lede">
+                <p className="mb-4 max-w-[680px] text-base text-mid">
                   {TYPESHALA_INTRO[0]}
                 </p>
-                <p className="mb-4 max-w-measure-narrow text-mid text-lede">
+                <p className="mb-4 max-w-[680px] text-base text-mid">
                   {TYPESHALA_INTRO[1]}
                 </p>
 
@@ -245,7 +250,7 @@ export default function TypeshalaPageClient({
                   three things, and a crawler building an answer about the app
                   has nowhere else to find them.
                 */}
-                <div className="mb-6 flex flex-wrap items-center gap-2.5">
+                <div className="mb-6 flex flex-wrap items-center gap-2">
                   <MonoTag accent>Free &amp; open source</MonoTag>
                   <MonoTag>MIT license</MonoTag>
                   <MonoTag>Windows · macOS · Linux</MonoTag>
@@ -253,34 +258,46 @@ export default function TypeshalaPageClient({
                   <MonoTag>No account needed</MonoTag>
                 </div>
 
-                <div className="flex flex-wrap gap-2.5">
+                {/*
+                  One primary action: the download. The source link is
+                  secondary, and the issue tracker and license are plain text
+                  links below it. They used to be three equal buttons, none of
+                  which was the thing the page exists to do.
+                */}
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button as="a" href={downloadHref} variant="primary">
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <span>Download Typeshala</span>
+                  </Button>
                   <Button
                     as="a"
                     href={repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="primary"
                   >
-                    <GitLabIcon className="h-4 w-4" />
-                    <span>View Source on GitLab</span>
+                    <GitLabIcon className="h-4 w-4" aria-hidden="true" />
+                    <span>View source</span>
                   </Button>
-                  <Button
-                    as="a"
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-low">
+                  <a
                     href={issuesUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="transition-colors duration-200 hover:text-accent"
                   >
-                    <Box className="h-4 w-4" />
-                    <span>Report Issue</span>
-                  </Button>
-                  <Button
-                    as="a"
+                    Report an issue ↗
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a
                     href={TYPESHALA_LICENSE}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="transition-colors duration-200 hover:text-accent"
                   >
-                    <span>MIT License</span>
-                  </Button>
+                    MIT license ↗
+                  </a>
                 </div>
 
                 {/*
@@ -289,7 +306,7 @@ export default function TypeshalaPageClient({
                   exist", which is a question people ask after the download
                   question, not before it.
                 */}
-                <p className="mt-6 max-w-measure-narrow border-l-2 border-line pl-4 text-[13px] leading-[1.65] text-low">
+                <p className="mt-6 max-w-[680px] text-sm leading-relaxed text-low">
                   {TYPESHALA_INTRO[2]}
                 </p>
               </div>
@@ -324,7 +341,7 @@ export default function TypeshalaPageClient({
         <TypeshalaScreenshots />
 
         {latestRelease ? (
-          <section className="py-16">
+          <section id="downloads" className="scroll-mt-20 py-16">
             <div className="mx-auto max-w-shell px-6">
               <Reveal>
                 <SectionHead
@@ -332,7 +349,7 @@ export default function TypeshalaPageClient({
                   title="Latest release"
                   lede={`Published ${latestRelease.publishedAt}`}
                 >
-                  <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
                     <MonoTag accent>v{latestRelease.version}</MonoTag>
                     <Button
                       as="a"
@@ -426,8 +443,8 @@ export default function TypeshalaPageClient({
         releasesUnavailable ? (
           <section className="py-16">
             <div className="mx-auto max-w-shell px-6">
-              <BentoCard className="mx-auto max-w-176 rounded-hero p-7 text-center sm:p-9">
-                <span className="inline-flex items-center gap-1.75 rounded-full border border-[rgba(167,139,250,0.32)] bg-[rgba(167,139,250,0.1)] py-1.5 pl-2 pr-2.5 font-mono text-micro text-violet">
+              <BentoCard className="mx-auto max-w-176 rounded-hero p-8 text-center sm:p-10">
+                <span className="inline-flex items-center gap-2 rounded-full border border-violet/30 bg-violet/10 px-3 py-1.5 font-mono text-xs text-violet">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet" />
                   {releasesRateLimited
                     ? "GitHub API rate limited"
@@ -440,7 +457,7 @@ export default function TypeshalaPageClient({
                     : "Couldn't load release info"}
                 </h2>
 
-                <p className="mx-auto mb-7 max-w-measure text-mid text-lede">
+                <p className="mx-auto mb-7 max-w-[560px] text-base text-mid">
                   {releasesRateLimited
                     ? "GitHub API rate limit reached. Please try again in a few minutes — or check releases directly on GitHub."
                     : "Could not reach the GitHub API. Check releases directly on GitHub."}
@@ -466,8 +483,8 @@ export default function TypeshalaPageClient({
         !releasesUnavailable ? (
           <section className="py-16">
             <div className="mx-auto max-w-shell px-6">
-              <BentoCard className="mx-auto max-w-176 rounded-hero p-7 text-center sm:p-9">
-                <span className="inline-flex items-center gap-1.75 rounded-full border border-[rgba(240,180,41,0.35)] bg-[rgba(240,180,41,0.1)] py-1.5 pl-2 pr-2.5 font-mono text-micro text-amber">
+              <BentoCard className="mx-auto max-w-176 rounded-hero p-8 text-center sm:p-10">
+                <span className="inline-flex items-center gap-2 rounded-full border border-amber/35 bg-amber/10 px-3 py-1.5 font-mono text-xs text-amber">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber" />
                   No releases yet
                 </span>
@@ -476,7 +493,7 @@ export default function TypeshalaPageClient({
                   No public releases published
                 </h2>
 
-                <p className="mx-auto mb-7 max-w-measure text-mid text-lede">
+                <p className="mx-auto mb-7 max-w-[560px] text-base text-mid">
                   The Typeshala project hasn&apos;t published any releases yet.
                   Check the GitLab repository for development progress.
                 </p>
@@ -509,14 +526,14 @@ export default function TypeshalaPageClient({
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {FEATURES.map(({ icon: Icon, title, desc }, index) => (
                 <Reveal key={title} delay={index * 50} className="h-full">
-                  <BentoCard interactive className="h-full p-5">
-                    <span className="mb-3.5 flex h-9.5 w-9.5 items-center justify-center rounded-control border border-accent-line bg-accent-soft text-accent">
-                      <Icon size={17} />
+                  <BentoCard interactive className="h-full p-6">
+                    <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-control border border-accent-line bg-accent-soft text-accent">
+                      <Icon size={18} />
                     </span>
-                    <h3 className="text-[15px] font-semibold text-hi">
+                    <h3 className="text-base font-semibold text-hi">
                       {title}
                     </h3>
-                    <p className="mt-1.5 text-[13px] leading-[1.55] text-mid">
+                    <p className="mt-2 text-sm leading-relaxed text-mid">
                       {desc}
                     </p>
                   </BentoCard>
