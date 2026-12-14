@@ -32,13 +32,13 @@ export default function BlogLimitControl({
   };
 
   return (
-    <div className="flex items-center gap-2.5">
-      <span className="font-mono text-micro text-low">PER PAGE</span>
+    <div className="flex items-center gap-2">
+      <span className="font-mono text-xs text-low">PER PAGE</span>
       <select
         value={currentLimit}
         onChange={handleChange}
         aria-label="Posts per page"
-        className="rounded-control border border-line bg-code-bg px-3 py-2 text-[13.5px] text-mid transition-colors duration-200 hover:border-line-hi focus:border-accent-line"
+        className="h-10 rounded-control border border-line bg-code-bg px-3 text-sm text-mid transition-colors duration-200 hover:border-line-hi focus:border-accent-line"
       >
         {options.map((option) => (
           <option key={option} value={option}>

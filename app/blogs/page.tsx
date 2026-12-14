@@ -13,7 +13,6 @@ import { CardBody, CardItem } from "@/components/motion/CardItem";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { MonoTag } from "@/components/primitives/MonoTag";
 import { Reveal } from "@/components/primitives/Reveal";
-import { SectionHead } from "@/components/primitives/SectionHead";
 
 import type { BlogPost, Tag } from "../../types/blog";
 import { getSupabaseServerClient } from "../../lib/supabase/server";
@@ -275,12 +274,16 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
           items={[{ label: "Home", href: "/" }, { label: "Blogs" }]}
         />
 
-        <SectionHead
-          as="h1"
-          eyebrow="WRITING"
-          title="Latest blog posts"
-          lede="Insights, tutorials, and thoughts on web development, technology trends, and software engineering best practices."
-        />
+        <header className="mb-8">
+          <p className="mb-2 font-mono text-xs text-accent">WRITING</p>
+          <h1 className="max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+            Latest blog posts
+          </h1>
+          <p className="mt-3 max-w-[680px] text-base text-pretty text-mid">
+            Essays and notes on web development, software engineering, and the
+            things I learn building products.
+          </p>
+        </header>
 
         <form
           method="get"
@@ -288,7 +291,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
         >
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-low"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-low"
               size={16}
               aria-hidden="true"
             />
@@ -298,7 +301,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
               defaultValue={search}
               placeholder="Search posts by title..."
               aria-label="Search posts by title"
-              className="w-full rounded-control border border-line bg-code-bg py-2.5 pl-10 pr-9 text-[14px] text-hi transition-colors duration-200 placeholder:text-low focus:border-accent-line"
+              className="h-10 w-full rounded-control border border-line bg-code-bg pl-10 pr-9 text-sm text-hi transition-colors duration-200 placeholder:text-low focus:border-accent-line"
             />
             {search && (
               <Link
@@ -311,7 +314,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
                   page: 1,
                   tags: selectedTags,
                 })}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-low transition-colors duration-200 hover:text-hi"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-low transition-colors duration-200 hover:text-hi"
                 aria-label="Clear search"
               >
                 <X size={16} />
@@ -324,11 +327,22 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
               name="sort"
               defaultValue={sortBy}
               aria-label="Sort posts"
-              className="rounded-control border border-line bg-code-bg px-3 py-2.5 text-[13.5px] text-mid transition-colors duration-200 hover:border-line-hi focus:border-accent-line"
+              className="h-10 rounded-control border border-line bg-code-bg px-3 text-sm text-mid transition-colors duration-200 hover:border-line-hi focus:border-accent-line"
             >
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
             </select>
+            {/*
+              The form had no submit control: typing in search and pressing
+              Enter worked, but picking a sort order did nothing until you did.
+              A real button makes both controls apply, with no JS.
+            */}
+            <button
+              type="submit"
+              className="h-10 rounded-control border border-line px-3 text-sm font-semibold text-hi transition-colors duration-200 hover:border-line-hi hover:text-accent"
+            >
+              Apply
+            </button>
             {/* `view` is a hidden input rather than a query built by JS because the
                 toggle lives inside this form: without it, submitting the search or
                 sort form would reset the view mode the user picked. */}
@@ -342,7 +356,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
 
         {tags.length > 0 && (
           <div className="mb-8">
-            <p className="mb-3 font-mono text-micro text-low">FILTER BY TAGS</p>
+            <p className="mb-3 font-mono text-xs text-low">FILTER BY TAGS</p>
             <div className="flex flex-wrap gap-2">
               {tags.map((tag) => {
                 const nextSelected = selectedTags.includes(tag.name)
@@ -360,8 +374,8 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
                       view,
                       tags: nextSelected,
                     })}
-                    aria-pressed={selectedTags.includes(tag.name)}
-                    className={`rounded-full border px-2.5 py-1.25 font-mono text-[10.5px] transition-colors duration-200 ${
+                    aria-current={selectedTags.includes(tag.name) ? "true" : undefined}
+                    className={`rounded-full border px-3 py-1.5 font-mono text-xs transition-colors duration-200 ${
                       selectedTags.includes(tag.name)
                         ? "border-accent-line bg-accent-soft text-accent"
                         : "border-line text-low hover:border-line-hi hover:text-hi"
@@ -377,15 +391,15 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
 
         {paginatedPosts.length === 0 ? (
           <BentoCard className="p-10 text-center">
-            <p className="mb-2 font-mono text-micro text-accent">
+            <p className="mb-2 font-mono text-xs text-accent">
               NO POSTS FOUND
             </p>
-            <h2 className="mb-2.5 text-[17px] font-semibold text-hi">
+            <h2 className="mb-2 text-lg font-semibold text-hi">
               {hasActiveFilter
                 ? "Nothing matches this filter"
                 : "No blog posts published yet"}
             </h2>
-            <p className="mx-auto max-w-measure text-[13.5px] text-mid">
+            <p className="mx-auto max-w-measure text-sm text-pretty text-mid">
               {hasActiveFilter
                 ? "Try a different search term, or clear the selected tags to see every post."
                 : "Check back soon for new writing on web development and software engineering."}
@@ -393,7 +407,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
             {hasActiveFilter && (
               <Link
                 href="/blogs"
-                className="mt-5 inline-flex items-center gap-1.5 font-mono text-micro text-hi transition-colors duration-200 hover:text-accent"
+                className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs text-hi transition-colors duration-200 hover:text-accent"
               >
                 Clear all filters
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -437,7 +451,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
                                 centred instead.
                               */}
                               <div
-                                className={`flex shrink-0 items-center justify-center overflow-hidden rounded-t-card border-b border-line sm:border-b-0 sm:border-r ${
+                                className={`flex shrink-0 items-center justify-center overflow-hidden rounded-t-card ${
                                   isList ? "sm:w-56" : "h-37.5"
                                 }`}
                               >
@@ -458,14 +472,14 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
                               </div>
                             </CardItem>
                           )}
-                          <div className="flex flex-1 flex-col p-5.5">
+                          <div className="flex flex-1 flex-col p-6">
                             <CardItem translateZ={50}>
                               {categoryTag && (
                                 <MonoTag accent className="mb-3 w-fit">
                                   {categoryTag.name}
                                 </MonoTag>
                               )}
-                              <h2 className="mb-3 line-clamp-2 text-[16px] font-semibold leading-[1.4] text-hi">
+                              <h2 className="mb-3 line-clamp-2 text-base font-semibold text-hi">
                                 <Link
                                   href={href}
                                   className="transition-colors duration-200 hover:text-accent"
@@ -476,7 +490,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
                             </CardItem>
                             <CardItem
                               translateZ={30}
-                              className="mb-5 [&_.prose]:mb-0 [&_.prose]:text-[13.5px] [&_.prose]:leading-[1.6]"
+                              className="mb-5 [&_.prose]:mb-0 [&_.prose]:text-sm [&_.prose]:leading-relaxed"
                             >
                               <BlogHomeContent content={previewContent} />
                             </CardItem>
@@ -487,7 +501,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
                             )}
                             <CardItem
                               translateZ={20}
-                              className="mt-auto flex items-center justify-between border-t border-line pt-3.5 font-mono text-micro text-low"
+                              className="mt-auto flex items-center justify-between border-t border-line pt-3 font-mono text-xs text-low"
                             >
                               <span className="flex items-center gap-2">
                                 <span>{readingTime} min read</span>
@@ -542,10 +556,11 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
               }`}
               aria-label="Previous page"
               aria-disabled={safePage <= 1}
+              tabIndex={safePage <= 1 ? -1 : undefined}
             >
               <ChevronLeft size={18} aria-hidden="true" />
             </Link>
-            <span className="min-w-26 text-center font-mono text-micro text-low">
+            <span className="min-w-26 text-center font-mono text-xs text-low">
               Page {safePage} of {totalPages}
             </span>
             <Link
@@ -565,6 +580,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
               }`}
               aria-label="Next page"
               aria-disabled={safePage >= totalPages}
+              tabIndex={safePage >= totalPages ? -1 : undefined}
             >
               <ChevronRight size={18} aria-hidden="true" />
             </Link>
