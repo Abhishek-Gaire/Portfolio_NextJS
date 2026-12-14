@@ -39,7 +39,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
     : [];
 
   const LABEL_CLASS =
-    "mb-2 font-mono text-micro uppercase tracking-[0.14em] text-low";
+    "mb-2 font-mono text-xs uppercase tracking-widest text-low";
 
   return (
     <article className="mx-auto max-w-shell px-6 py-16">
@@ -65,7 +65,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         All projects
       </Link>
 
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_18rem] lg:gap-14">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_18rem] lg:gap-12">
         <div className="min-w-0">
           {/*
             Year stays neutral, category takes the accent: the year is a
@@ -73,12 +73,12 @@ export default function ProjectDetail({ project }: { project: Project }) {
             this row that says what the project *is*. Same split the F1-style
             reference used, expressed in the site's own teal.
           */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             {year ? <FlagBadge>{year}</FlagBadge> : null}
             <FlagBadge tone="accent">{project.category}</FlagBadge>
           </div>
 
-          <h1 className="mt-5 text-title font-bold tracking-[-0.02em] text-balance text-hi">
+          <h1 className="mt-5 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
             {project.title}
           </h1>
 
@@ -103,7 +103,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                   would shout "MINOR PROJECT 2". The digit case is why this is
                   a first-letter rule and not a map.
                 */
-                <span className="font-mono text-[11px] text-low first-letter:uppercase">
+                <span className="font-mono text-xs text-low first-letter:uppercase">
                   {project.context}
                 </span>
               ) : null}
@@ -144,7 +144,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
           ) : project.slug === "lms-microservices" ? (
             <figure className="mt-8">
               <LmsArchitecture className="rounded-card border border-line bg-surface p-4 sm:p-6" />
-              <figcaption className="mt-3 font-mono text-micro text-low">
+              <figcaption className="mt-3 font-mono text-xs text-low">
                 Seven services behind one NestJS gateway. RabbitMQ carries
                 asynchronous work, gRPC carries typed request-response, and
                 Redis holds shared state.
@@ -152,10 +152,10 @@ export default function ProjectDetail({ project }: { project: Project }) {
             </figure>
           ) : null}
 
-          <div className="mt-9 space-y-7">
+          <div className="mt-8 max-w-prose space-y-6">
             <section>
               <h2 className={LABEL_CLASS}>Overview</h2>
-              <p className="text-[15px] leading-[1.7] text-mid">
+              <p className="text-base leading-relaxed text-mid">
                 {project.description}
               </p>
             </section>
@@ -163,7 +163,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             <section>
               <h2 className={LABEL_CLASS}>Role</h2>
               {/* Same first-letter rule as the context line above it. */}
-              <p className="text-[15px] leading-[1.7] text-mid first-letter:uppercase">
+              <p className="text-base leading-relaxed text-mid first-letter:uppercase">
                 {project.role}
               </p>
             </section>
@@ -171,7 +171,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             {project.challenges ? (
               <section>
                 <h2 className={LABEL_CLASS}>Challenges</h2>
-                <p className="text-[15px] leading-[1.7] text-mid">
+                <p className="text-base leading-relaxed text-mid">
                   {project.challenges}
                 </p>
               </section>
@@ -180,7 +180,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             {project.solutions ? (
               <section>
                 <h2 className={LABEL_CLASS}>Solutions</h2>
-                <p className="text-[15px] leading-[1.7] text-mid">
+                <p className="text-base leading-relaxed text-mid">
                   {project.solutions}
                 </p>
               </section>
@@ -223,7 +223,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                         the moment that default changed -- and would be wrong on
                         every project with fewer technologies than the cap.
                       */}
-                      <p className="text-center font-mono text-micro text-low">
+                      <p className="text-center font-mono text-xs text-low">
                         {shown < technologies.length
                           ? `${technologies.length} in this project · ${shown} on the orbit, the rest listed alongside`
                           : `${technologies.length} in this project`}
@@ -234,7 +234,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
               })()
             : null}
 
-          <div className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-line pt-8">
+          <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-line pt-8">
             {/*
               Download leads when the project has one, and it leaves the
               portfolio for the project's own home — the Typeshala subdomain,
@@ -280,12 +280,12 @@ export default function ProjectDetail({ project }: { project: Project }) {
         </div>
 
         <aside className="lg:sticky lg:top-20 lg:self-start">
-          <div className="rounded-card border border-line bg-surface p-5">
-            <h2 className="font-mono text-micro uppercase tracking-[0.14em] text-low">
+          <div className="rounded-card border border-line bg-surface p-6">
+            <h2 className="font-mono text-xs uppercase tracking-widest text-low">
               Stack
             </h2>
             {technologies.length > 0 ? (
-              <ul className="mt-3.5 flex flex-wrap gap-1.5">
+              <ul className="mt-3 flex flex-wrap gap-1.5">
                 {technologies.map((tech, index) => (
                   <li key={`${tech}-${index}`}>
                     <MonoTag>{tech}</MonoTag>
@@ -296,8 +296,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
               <p className="mt-3 font-mono text-xs text-low">—</p>
             )}
 
-            <div className="mt-6 border-t border-line pt-5">
-              <h2 className="font-mono text-micro uppercase tracking-[0.14em] text-low">
+            <div className="mt-6 border-t border-line pt-6">
+              <h2 className="font-mono text-xs uppercase tracking-widest text-low">
                 Completed
               </h2>
               <p className="mt-2 font-mono text-xs text-hi">
