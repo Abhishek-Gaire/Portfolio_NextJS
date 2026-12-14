@@ -77,6 +77,54 @@ export const MAHRA_INTRO: string[] = [
   "Four players, two partnerships, no bidding and no points: the first team to capture three tens wins. Player names and game events are exchanged only directly between the devices at your table, on your own local network.",
 ];
 
+/**
+ * Landing-page FAQ.
+ *
+ * Every answer is assembled from facts already written down elsewhere in this
+ * file or in the app's README and PRIVACY_POLICY.md: platforms from
+ * MAHRA_PLATFORMS, privacy from the policy sections, the rules from the game
+ * description. Nothing here is new marketing copy, and nothing invents a price,
+ * a date or a user count.
+ *
+ * The same array also feeds the FAQPage JSON-LD in app/10mahra/page.tsx, so the
+ * structured data cannot describe an answer that is not visible on the page.
+ */
+export type MahraFaqEntry = {
+  question: string;
+  answer: string;
+};
+
+export const MAHRA_FAQ: MahraFaqEntry[] = [
+  {
+    question: "Is 10 Mahra free?",
+    answer: `Yes. ${MAHRA_NAME} is free to download and play, with no ads and no account.`,
+  },
+  {
+    question: "Does 10 Mahra collect my data?",
+    answer:
+      "No. There are no accounts, no analytics, no advertising, no crash reporting and no tracking. Your settings and statistics stay on your device, and uninstalling the app deletes them.",
+  },
+  {
+    question: "Which platforms can I install it on?",
+    answer: `${MAHRA_PLATFORMS}. Installers are published on the releases page, and the download cards above list what the latest release ships for each platform.`,
+  },
+  {
+    question: "Do I need an internet connection to play?",
+    answer:
+      "No. One phone hosts the table and the others join over the same Wi-Fi network or over Bluetooth. There is no game server on the internet, and traffic stays on your local network.",
+  },
+  {
+    question: "How many players, and how do you win?",
+    answer:
+      "Four players in two partnerships: South and North against West and East. There is no bidding and there are no points. Rounds are independent, and the first team to capture three tens wins the match.",
+  },
+  {
+    question: "Where is my progress stored?",
+    answer:
+      "On your own device: settings, lifetime statistics and the current match snapshot. Nothing is synced to a cloud, and the in-app Reset buttons clear it.",
+  },
+];
+
 export const MAHRA_KEYWORDS = [
   "10 mahra",
   "दस महरा",

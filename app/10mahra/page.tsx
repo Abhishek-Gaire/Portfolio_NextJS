@@ -1,3 +1,6 @@
+import { headers } from "next/headers";
+
+import { MAHRA_FAQ } from "@/lib/mahra-content";
 import { getMahraPageData } from "./_lib/release";
 import MahraPageClient from "./MahraPageClient";
 
@@ -18,6 +21,32 @@ import MahraPageClient from "./MahraPageClient";
  */
 export default async function MahraPage() {
   const data = await getMahraPageData();
+  const nonce = (await headers()).get("x-nonce") ?? "";
 
-  return <MahraPageClient data={data} />;
+  // Built from the same array the visible FAQ section renders, so the schema
+  // can never describe an answer that is not on the page.
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: MAHRA_FAQ.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <MahraPageClient data={data} />
+    </>
+  );
 }

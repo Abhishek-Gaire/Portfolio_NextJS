@@ -45,24 +45,24 @@ export async function MahraTopNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-[rgba(10,10,12,0.72)] backdrop-blur-[14px] pt-[env(safe-area-inset-top,0px)]">
       <div className="mx-auto flex w-full max-w-shell items-center justify-between gap-4 px-6 py-4">
-        <a href={homeHref} className="flex min-w-0 items-center gap-2.5">
+        <a href={homeHref} className="flex min-w-0 items-center gap-2">
           {/* The app icon itself (assets/icons/web/favicon.svg), not a text
               monogram — it is already rounded in the artwork. */}
           <Image
             src="/10mahra/icon.svg"
             alt=""
             aria-hidden
-            width={38}
-            height={38}
+            width={40}
+            height={40}
             unoptimized
-            className="h-9.5 w-9.5 shrink-0 rounded-control"
+            className="h-10 w-10 shrink-0 rounded-control"
           />
-          <strong className="truncate text-[15px] font-semibold text-hi">
+          <strong className="truncate text-base font-semibold text-hi">
             {MAHRA_NAME}
           </strong>
         </a>
 
-        <nav aria-label="10 Mahra" className="flex shrink-0 items-center gap-2.5">
+        <nav aria-label="10 Mahra" className="flex shrink-0 items-center gap-2">
           <Button as="a" href={privacyHref} className="shrink-0">
             <span>Privacy Policy</span>
           </Button>
@@ -88,7 +88,7 @@ export async function MahraFooter() {
 
   return (
     <div className="mx-auto max-w-shell px-6 pb-16">
-      <BentoCard className="mb-10 rounded-hero p-7 sm:p-10">
+      <BentoCard className="mb-10 rounded-hero p-8 sm:p-10">
         <div className="flex flex-col items-center text-center">
           <Eyebrow className="mb-3">Built by Abhishek Gaire</Eyebrow>
 
@@ -96,7 +96,7 @@ export async function MahraFooter() {
             Want to see more of my work?
           </h2>
 
-          <p className="mb-7 max-w-measure text-mid text-lede">
+          <p className="mb-7 max-w-[560px] text-base text-mid">
             Explore my portfolio for more projects, blog posts, and ways to get
             in touch.
           </p>
@@ -108,7 +108,7 @@ export async function MahraFooter() {
         </div>
       </BentoCard>
 
-      <footer className="flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-[13px] text-low sm:flex-row">
+      <footer className="flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-sm text-low sm:flex-row">
         <p>
           &copy; {year} Abhishek Gaire. {MAHRA_NAME} collects no data.
         </p>

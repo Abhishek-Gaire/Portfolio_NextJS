@@ -2,6 +2,7 @@
 
 import {
   Download,
+  HelpCircle,
   Monitor,
   ShieldOff,
   Smartphone,
@@ -26,6 +27,7 @@ import { useDetectedOS } from "@/components/typeshala/useDetectedOS";
 import { PLATFORM_DOWNLOADS } from "@/types/mahra";
 import {
   MAHRA_DEVANAGARI,
+  MAHRA_FAQ,
   MAHRA_INTRO,
   MAHRA_NAME,
 } from "@/lib/mahra-content";
@@ -93,6 +95,11 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
   // Mobile visitors see the Mobile section first — their download at top.
   const mobileFirst = detectedOS === "android" || detectedOS === "ios";
   const platformAssets = latestRelease?.platformAssets ?? {};
+  // Same guard as the Typeshala page: the in-page anchor only exists when the
+  // release section rendered, so fall back to the releases page otherwise.
+  const downloadHref = latestRelease
+    ? "#download"
+    : `${githubRepoUrl}/releases`;
 
   const desktopSection = (
     <div className="mb-12">
@@ -124,7 +131,7 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
         <section className="pt-16 pb-16">
           <div className="mx-auto max-w-shell px-6">
             <div className="max-w-184">
-              <span className="inline-flex w-fit items-center gap-1.75 rounded-full border border-accent-line bg-accent-soft py-1.5 pl-2 pr-2.5 font-mono text-micro text-accent">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-accent-line bg-accent-soft px-3 py-1.5 font-mono text-xs text-accent">
                 <span className="animate-pulse-ring h-1.5 w-1.5 rounded-full bg-accent" />
                 Nepali card game · Local multiplayer
               </span>
@@ -135,30 +142,28 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
                 indexes and a screen reader voices correctly, which an
                 image would not be.
               */}
-              <h1 className="mt-5 mb-3.5 text-display font-bold text-hi">
+              <h1 className="mt-5 mb-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
                 {MAHRA_NAME}{" "}
-                <span lang="ne" className="text-mid">
-                  ({MAHRA_DEVANAGARI})
-                </span>
+                <span lang="ne">({MAHRA_DEVANAGARI})</span>
               </h1>
 
-              <p className="mb-4 max-w-measure-narrow text-mid text-lede">
+              <p className="mb-4 max-w-[680px] text-base text-mid">
                 {MAHRA_INTRO[0]}
               </p>
-              <p className="mb-6 max-w-measure-narrow text-mid text-lede">
+              <p className="mb-6 max-w-[680px] text-base text-mid">
                 {MAHRA_INTRO[1]}
               </p>
 
-              <div className="mb-6 flex flex-wrap items-center gap-2.5">
+              <div className="mb-6 flex flex-wrap items-center gap-2">
                 <MonoTag accent>No account needed</MonoTag>
                 <MonoTag>No ads, analytics or tracking</MonoTag>
                 <MonoTag>Wi-Fi &amp; Bluetooth multiplayer</MonoTag>
                 <MonoTag>Works on your local network</MonoTag>
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
-                <Button as="a" href="#download" variant="primary">
-                  <Download className="h-4 w-4" />
+              <div className="flex flex-wrap items-center gap-3">
+                <Button as="a" href={downloadHref} variant="primary">
+                  <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Get the app</span>
                 </Button>
                 <Button as="a" href={privacyHref}>
@@ -178,7 +183,7 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
                   title="Latest release"
                   lede={`Published ${latestRelease.publishedAt}`}
                 >
-                  <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
                     <MonoTag accent>v{latestRelease.version}</MonoTag>
                     <Button
                       as="a"
@@ -272,8 +277,8 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
         releasesUnavailable ? (
           <section id="download" className="py-16">
             <div className="mx-auto max-w-shell px-6">
-              <BentoCard className="mx-auto max-w-176 rounded-hero p-7 text-center sm:p-9">
-                <span className="inline-flex items-center gap-1.75 rounded-full border border-[rgba(167,139,250,0.32)] bg-[rgba(167,139,250,0.1)] py-1.5 pl-2 pr-2.5 font-mono text-micro text-violet">
+              <BentoCard className="mx-auto max-w-176 rounded-hero p-8 text-center sm:p-10">
+                <span className="inline-flex items-center gap-2 rounded-full border border-violet/30 bg-violet/10 px-3 py-1.5 font-mono text-xs text-violet">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet" />
                   {releasesRateLimited
                     ? "GitHub API rate limited"
@@ -286,7 +291,7 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
                     : "Couldn't load release info"}
                 </h2>
 
-                <p className="mx-auto mb-7 max-w-measure text-mid text-lede">
+                <p className="mx-auto mb-7 max-w-[560px] text-base text-mid">
                   {releasesRateLimited
                     ? "GitHub API rate limit reached. Please try again in a few minutes — or check releases directly on GitHub."
                     : "Could not reach the GitHub API. Check releases directly on GitHub."}
@@ -312,8 +317,8 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
         !releasesUnavailable ? (
           <section id="download" className="py-16">
             <div className="mx-auto max-w-shell px-6">
-              <BentoCard className="mx-auto max-w-176 rounded-hero p-7 text-center sm:p-9">
-                <span className="inline-flex items-center gap-1.75 rounded-full border border-[rgba(240,180,41,0.35)] bg-[rgba(240,180,41,0.1)] py-1.5 pl-2 pr-2.5 font-mono text-micro text-amber">
+              <BentoCard className="mx-auto max-w-176 rounded-hero p-8 text-center sm:p-10">
+                <span className="inline-flex items-center gap-2 rounded-full border border-amber/35 bg-amber/10 px-3 py-1.5 font-mono text-xs text-amber">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber" />
                   No releases yet
                 </span>
@@ -322,7 +327,7 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
                   No public releases published
                 </h2>
 
-                <p className="mx-auto mb-7 max-w-measure text-mid text-lede">
+                <p className="mx-auto mb-7 max-w-[560px] text-base text-mid">
                   The {MAHRA_NAME} project hasn&apos;t published any releases
                   yet. Check the GitLab repository for development progress.
                 </p>
@@ -355,20 +360,48 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
             <div className="grid gap-4 sm:grid-cols-3">
               {FEATURES.map(({ icon: Icon, title, desc }, index) => (
                 <Reveal key={title} delay={index * 50} className="h-full">
-                  <BentoCard interactive className="h-full p-5">
-                    <span className="mb-3.5 flex h-9.5 w-9.5 items-center justify-center rounded-control border border-accent-line bg-accent-soft text-accent">
-                      <Icon size={17} />
+                  <BentoCard interactive className="h-full p-6">
+                    <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-control border border-accent-line bg-accent-soft text-accent">
+                      <Icon size={18} />
                     </span>
-                    <h3 className="text-[15px] font-semibold text-hi">
+                    <h3 className="text-base font-semibold text-hi">
                       {title}
                     </h3>
-                    <p className="mt-1.5 text-[13px] leading-[1.55] text-mid">
+                    <p className="mt-2 text-sm leading-relaxed text-mid">
                       {desc}
                     </p>
                   </BentoCard>
                 </Reveal>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* No <Reveal> here, for the same reason as the Typeshala FAQ: the
+            answers have to be visible in the server HTML for the FAQPage
+            JSON-LD to describe what is actually on the page. */}
+        <section className="py-16">
+          <div className="mx-auto max-w-shell px-6">
+            <SectionHead
+              eyebrow="FAQ"
+              title="Frequently asked questions"
+              lede="What people usually want to know before they install it."
+            />
+
+            <dl className="grid gap-4 lg:grid-cols-2">
+              {MAHRA_FAQ.map(({ question, answer }) => (
+                <BentoCard key={question} className="h-full p-6">
+                  <dt className="mb-2 flex items-start gap-2 text-base font-semibold text-hi">
+                    <HelpCircle
+                      aria-hidden="true"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                    />
+                    <span>{question}</span>
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-mid">{answer}</dd>
+                </BentoCard>
+              ))}
+            </dl>
           </div>
         </section>
       </main>
