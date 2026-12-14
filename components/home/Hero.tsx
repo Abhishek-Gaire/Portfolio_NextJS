@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
 
-import { Github, Linkedin, Twitter } from "@/components/icons";
+import { Github, GitLabIcon } from "@/components/icons";
 import { BentoCard } from "@/components/primitives/BentoCard";
 import { Button } from "@/components/primitives/Button";
 import { StatCell } from "@/components/primitives/StatCell";
@@ -14,12 +14,7 @@ const RESUME_URL =
 
 const socials = [
   { href: "https://github.com/Abhishek-Gaire", label: "github.com/Abhishek-Gaire", Icon: Github },
-  {
-    href: "https://www.linkedin.com/in/abhisek-gaire-359294219/",
-    label: "linkedin.com/in/abhisek-gaire",
-    Icon: Linkedin,
-  },
-  { href: "https://x.com/GaireAbhishek44", label: "x.com/GaireAbhishek44", Icon: Twitter },
+  { href: "https://gitlab.com/abhishek_gaire", label: "gitlab.com/abhishek_gaire", Icon: GitLabIcon },
   { href: RESUME_URL, label: "Download CV", Icon: FileText },
 ];
 

@@ -55,8 +55,7 @@ export default async function HomePage() {
       url: siteUrl,
       sameAs: [
         "https://github.com/Abhishek-Gaire",
-        "https://www.linkedin.com/in/abhisek-gaire-359294219/",
-        "https://x.com/GaireAbhishek44",
+        "https://gitlab.com/abhishek_gaire",
       ],
     },
   };

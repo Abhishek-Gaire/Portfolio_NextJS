@@ -33,11 +33,7 @@ const CV_URL =
 
 const SOCIALS = [
   { label: "GitHub", href: "https://github.com/Abhishek-Gaire" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/abhisek-gaire-359294219/",
-  },
-  { label: "Twitter", href: "https://x.com/GaireAbhishek44" },
+  { label: "GitLab", href: "https://gitlab.com/abhishek_gaire" },
 ];
 
 const REASONS = [
