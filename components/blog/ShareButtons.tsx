@@ -38,9 +38,9 @@ export default function ShareButtons({
   };
 
   return (
-    <div className="my-8 flex flex-wrap items-center gap-3 border-y border-line py-5">
-      <span className="font-mono text-micro text-low">SHARE</span>
-      <div className="flex flex-wrap items-center gap-2.5">
+    <div className="my-8 flex flex-wrap items-center gap-3 border-y border-line py-4">
+      <span className="font-mono text-xs text-low">SHARE</span>
+      <div className="flex flex-wrap items-center gap-2">
         <a
           href={shareLinks.twitter}
           target="_blank"

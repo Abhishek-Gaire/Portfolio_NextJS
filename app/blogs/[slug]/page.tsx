@@ -190,7 +190,8 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${post.title} | Blog`;
+  const title = post.title;
+  const socialTitle = `${post.title} | Blog`;
   const description = getExcerpt(post);
   const canonicalPath = `/blogs/${post.slug ?? post.id}`;
   const publishedAt = post.created_at;
@@ -204,7 +205,7 @@ export async function generateMetadata({
       canonical: canonicalPath,
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       type: "article",
       url: canonicalPath,
@@ -217,7 +218,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: post.imageUrl ? [post.imageUrl] : undefined,
     },
@@ -264,20 +265,47 @@ export default async function BlogDetailPage({
 
   const blogPostingJsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: excerpt,
-    author: {
-      "@type": "Person",
-      name: author,
-    },
-    datePublished: post.created_at,
-    dateModified: post.updated_at ?? post.created_at,
-    image: imageUrl ? [imageUrl] : undefined,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": canonicalPath,
-    },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${siteUrl}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blogs",
+            item: `${siteUrl}/blogs`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: canonicalPath,
+          },
+        ],
+      },
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: excerpt,
+        author: {
+          "@type": "Person",
+          name: author,
+        },
+        datePublished: post.created_at,
+        dateModified: post.updated_at ?? post.created_at,
+        image: imageUrl ? [imageUrl] : undefined,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonicalPath,
+        },
+      },
+    ],
   };
 
   return (
@@ -306,11 +334,11 @@ export default async function BlogDetailPage({
           />
 
           <header className="mb-8">
-            <p className="mb-2.5 font-mono text-[13px] text-accent">WRITING</p>
-            <h1 className="mb-4 text-display font-bold text-hi">
+            <p className="mb-2 font-mono text-xs text-accent">WRITING</p>
+            <h1 className="mb-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
               {post.title}
             </h1>
-            <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-micro text-low">
+            <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-low">
               <span className="text-mid">{author}</span>
               <span aria-hidden="true">•</span>
               <time dateTime={post.created_at}>
@@ -342,7 +370,7 @@ export default async function BlogDetailPage({
             {safeContent ? (
               <BlogContent content={safeContent} />
             ) : (
-              <p className="rounded-control border border-dashed border-line px-5 py-6 text-[14px] text-mid">
+              <p className="rounded-control border border-dashed border-line p-6 text-sm text-mid">
                 Blog content is unavailable right now. Please check back soon.
               </p>
             )}
@@ -359,15 +387,15 @@ export default async function BlogDetailPage({
               {prev ? (
                 <Link
                   href={`/blogs/${prev.slug ?? prev.id}`}
-                  className="group/prev flex max-w-[45%] items-center gap-2.5 text-low transition-colors duration-200 hover:text-accent"
+                  className="group/prev flex max-w-[45%] items-center gap-2 text-low transition-colors duration-200 hover:text-accent"
                 >
                   <ChevronLeft
                     className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/prev:-translate-x-0.75"
                     aria-hidden="true"
                   />
                   <span className="min-w-0">
-                    <span className="block font-mono text-micro">Previous</span>
-                    <span className="block truncate text-[14px] font-semibold text-hi">
+                    <span className="block font-mono text-xs">Previous</span>
+                    <span className="block truncate text-sm font-semibold text-hi">
                       {prev.title}
                     </span>
                   </span>
@@ -378,11 +406,11 @@ export default async function BlogDetailPage({
               {next ? (
                 <Link
                   href={`/blogs/${next.slug ?? next.id}`}
-                  className="group/next flex max-w-[45%] items-center gap-2.5 text-right text-low transition-colors duration-200 hover:text-accent"
+                  className="group/next flex max-w-[45%] items-center gap-2 text-right text-low transition-colors duration-200 hover:text-accent"
                 >
                   <span className="min-w-0">
-                    <span className="block font-mono text-micro">Next</span>
-                    <span className="block truncate text-[14px] font-semibold text-hi">
+                    <span className="block font-mono text-xs">Next</span>
+                    <span className="block truncate text-sm font-semibold text-hi">
                       {next.title}
                     </span>
                   </span>
@@ -419,7 +447,7 @@ export default async function BlogDetailPage({
                         >
                           {related.imageUrl && (
                             <CardItem translateZ={100}>
-                              <div className="relative h-32 shrink-0 overflow-hidden rounded-t-card border-b border-line">
+                              <div className="relative h-32 shrink-0 overflow-hidden rounded-t-card">
                                 <Image
                                   src={related.imageUrl}
                                   alt={related.title}
@@ -441,7 +469,7 @@ export default async function BlogDetailPage({
                               </div>
                             </CardItem>
                           )}
-                          <CardItem as="h3" translateZ={50} className="line-clamp-2 p-4 text-[14px] font-semibold leading-[1.45] text-hi transition-colors duration-200 group-hover:text-accent">
+                          <CardItem as="h3" translateZ={50} className="line-clamp-2 p-4 text-sm font-semibold leading-snug text-hi transition-colors duration-200 group-hover:text-accent">
                             {related.title}
                           </CardItem>
                         </Link>
