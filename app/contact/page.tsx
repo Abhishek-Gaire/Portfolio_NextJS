@@ -2,27 +2,28 @@ import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/primitives/Breadcrumb";
 
 import ContactForm from "../../components/contact/ContactForm";
+import { Button } from "@/components/primitives/Button";
 import { CONTACT_EMAIL } from "@/lib/site-urls";
+
+const CONTACT_DESCRIPTION =
+  "Start a project, ask a question, or just say hello. Contact Abhishek Gaire, full-stack developer in Pokhara, Nepal.";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Get in touch to discuss web development, collaboration opportunities, and project inquiries.",
+  description: CONTACT_DESCRIPTION,
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact",
-    description:
-      "Get in touch to discuss web development, collaboration opportunities, and project inquiries.",
+    description: CONTACT_DESCRIPTION,
     url: "/contact",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact",
-    description:
-      "Get in touch to discuss web development, collaboration opportunities, and project inquiries.",
+    description: CONTACT_DESCRIPTION,
   },
 };
 
@@ -40,9 +41,9 @@ const SOCIALS = [
 ];
 
 const REASONS = [
-  { title: "Fast Response", detail: "I typically respond within 24 hours" },
-  { title: "Quality Focused", detail: "Clean code and modern best practices" },
-  { title: "Long-term Support", detail: "Ongoing maintenance and updates" },
+  { title: "Fast response", detail: "I typically respond within 24 hours" },
+  { title: "Quality first", detail: "Clean code and modern best practices" },
+  { title: "Support after launch", detail: "Ongoing maintenance and updates" },
 ];
 
 /**
@@ -71,16 +72,16 @@ export default function ContactPage() {
           items={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         />
 
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
           <div>
             <p className="font-mono text-xs tracking-widest text-accent uppercase">
               Contact
             </p>
-            <h1 className="mt-4 text-title font-bold tracking-tight text-hi">
+            <h1 className="mt-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
               Let&apos;s talk about your system.
             </h1>
 
-            <dl className="mt-10 space-y-5 font-mono text-xs">
+            <dl className="mt-10 space-y-6 font-mono text-xs">
               <div>
                 <dt className="text-low">email</dt>
                 <dd className="mt-1">
@@ -98,16 +99,17 @@ export default function ContactPage() {
               </div>
             </dl>
 
-            <a
+            <Button
+              as="a"
               href={CV_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-block rounded-control border border-line px-5 py-2.5 font-mono text-xs text-hi transition-colors duration-200 hover:border-accent-line hover:text-accent"
+              className="mt-8"
             >
               View &amp; Download CV
-            </a>
+            </Button>
 
-            <ul className="mt-8 flex gap-5">
+            <ul className="mt-8 flex flex-wrap gap-4">
               {SOCIALS.map((social) => (
                 <li key={social.label}>
                   <a
@@ -123,19 +125,21 @@ export default function ContactPage() {
             </ul>
 
             <div className="mt-12 border-t border-line pt-8">
-              <h2 className="text-[20px] font-semibold text-hi">
-                Why Work With Me?
+              <h2 className="text-xl font-semibold text-hi">
+                Why work with me?
               </h2>
-              <dl className="mt-6 space-y-5">
-                {REASONS.map((reason) => (
-                  <div
-                    key={reason.title}
-                    className="border-l-2 border-accent pl-4"
-                  >
-                    <dt className="text-sm font-medium text-hi">
-                      {reason.title}
-                    </dt>
-                    <dd className="mt-1 text-sm text-mid">{reason.detail}</dd>
+              <dl className="mt-6 space-y-4">
+                {REASONS.map((reason, index) => (
+                  <div key={reason.title} className="flex gap-3">
+                    <span className="mt-0.5 font-mono text-xs text-accent">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <dt className="text-sm font-medium text-hi">
+                        {reason.title}
+                      </dt>
+                      <dd className="mt-1 text-sm text-mid">{reason.detail}</dd>
+                    </div>
                   </div>
                 ))}
               </dl>
@@ -148,8 +152,8 @@ export default function ContactPage() {
             that inner layer the hairline grid runs straight through the input
             fields, which read as broken.
           */}
-          <div className="grid-pattern rounded-card border border-line p-4 sm:p-5">
-            <div className="rounded-card bg-bg/80 p-5 backdrop-blur-sm sm:p-6">
+          <div className="grid-pattern rounded-card border border-line p-4 sm:p-6">
+            <div className="rounded-card bg-bg/80 p-6 backdrop-blur-sm">
               <ContactForm />
             </div>
           </div>
