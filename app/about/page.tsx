@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumb } from "@/components/primitives/Breadcrumb";
 
+import { Button } from "@/components/primitives/Button";
 import { Reveal } from "@/components/primitives/Reveal";
+import { SectionHead } from "@/components/primitives/SectionHead";
 import { KineticDivider } from "@/components/home/KineticDivider";
 
 export const metadata: Metadata = {
-  title: "About Me - Abhishek Gaire",
+  title: "About",
   description:
-    "Learn about Abhishek Gaire's journey as a Full-Stack Developer, his values, skills, and passion for creating exceptional web applications.",
+    "Who Abhishek Gaire is: a full-stack developer in Pokhara, Nepal, the principles behind his work, and the projects that shaped it.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Abhishek Gaire - Full-Stack Developer",
     description:
-      "Discover the story behind the code. Learn about my journey, values, and passion for web development.",
+      "The story behind the code: principles, journey and what Abhishek Gaire is working on now.",
     url: "/about",
     type: "website",
   },
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Abhishek Gaire - Full-Stack Developer",
     description:
-      "Discover the story behind the code. Learn about my journey, values, and passion for web development.",
+      "The story behind the code: principles, journey and what Abhishek Gaire is working on now.",
   },
 };
 
@@ -169,28 +172,38 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="mt-6 max-w-3xl text-[clamp(30px,4.4vw,44px)] leading-[1.1] font-bold tracking-tight text-balance text-hi">
+              <h1 className="mt-6 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
                 I build systems that behave the same on day one and day one
                 hundred.
               </h1>
             </Reveal>
             <Reveal delay={160}>
-              <div className="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-mid">
+              <div className="mt-8 max-w-[680px] space-y-5 text-base leading-relaxed text-mid">
                 <p>
-                  I&apos;m Abhishek Gaire, a full-stack developer. My journey
-                  into web development began with curiosity and has evolved into
-                  a passion for creating digital solutions that make a
-                  difference. Based in the beautiful city of Pokhara, Nepal,
-                  I&apos;ve dedicated myself to mastering the art and science of
-                  full-stack development.
+                  I&apos;m Abhishek Gaire, a full-stack developer based in
+                  Pokhara, Nepal. What began as curiosity about how websites
+                  work became a habit of building the whole thing: interfaces,
+                  APIs, databases, and the deploy that holds them together.
                 </p>
                 <p>
-                  What started as a fascination with how websites work has grown
-                  into expertise in modern web technologies. I specialize in the
-                  MERN stack, but I&apos;m always eager to learn new
-                  technologies and frameworks that can help me build better
-                  solutions.
+                  I work mostly in the MERN stack and Next.js, and I&apos;m
+                  always picking up whatever makes the next product faster or
+                  easier to maintain.
                 </p>
+              </div>
+            </Reveal>
+            <Reveal delay={220}>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Button as={Link} href="/contact" variant="primary">
+                  Start a conversation
+                </Button>
+                <Link
+                  href="/projects"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-mid transition-colors duration-200 hover:text-accent"
+                >
+                  See the work
+                  <ArrowRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
+                </Link>
               </div>
             </Reveal>
           </div>
@@ -202,13 +215,13 @@ export default function AboutPage() {
                   AG
                 </div>
               </div>
-              <dl className="space-y-3 px-5 pt-16 pb-5">
+              <dl className="space-y-3 px-6 pt-16 pb-6">
                 {FACTS.map((f) => (
                   <div
                     key={f.k}
                     className="flex items-baseline justify-between gap-4"
                   >
-                    <dt className="font-mono text-[11px] tracking-widest text-mid uppercase">
+                    <dt className="font-mono text-xs tracking-widest text-mid uppercase">
                       {f.k}
                     </dt>
                     <dd className="text-right font-mono text-xs text-hi">
@@ -224,8 +237,8 @@ export default function AboutPage() {
         <Reveal delay={240}>
           <dl className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
             {SUMMARY.map((s) => (
-              <div key={s.k} className="bg-bg p-5">
-                <dt className="font-mono text-[11px] tracking-widest text-mid uppercase">
+              <div key={s.k} className="bg-bg p-6">
+                <dt className="font-mono text-xs tracking-widest text-mid uppercase">
                   {s.k}
                 </dt>
                 <dd className="mt-2 font-mono text-sm text-hi">{s.v}</dd>
@@ -242,17 +255,17 @@ export default function AboutPage() {
         aria-labelledby="principles-heading"
       >
         <Reveal>
-          <h2
+          <SectionHead
             id="principles-heading"
-            className="font-mono text-xs tracking-widest text-mid uppercase"
-          >
-            How I work
-          </h2>
+            eyebrow="HOW I WORK"
+            title="Principles I build by"
+            lede="The rules that decide what ships, what gets rewritten, and what never leaves the branch."
+          />
         </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
           {principles.map((p, i) => (
             <Reveal key={p.title} delay={i * 70} className="bg-bg p-6">
-              <h3 className="text-sm font-semibold tracking-tight text-hi">
+              <h3 className="text-base font-semibold tracking-tight text-hi">
                 {p.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-mid">{p.body}</p>
@@ -266,22 +279,22 @@ export default function AboutPage() {
         aria-labelledby="journey-heading"
       >
         <Reveal>
-          <h2
+          <SectionHead
             id="journey-heading"
-            className="text-center text-title font-bold tracking-[-0.02em] text-hi"
-          >
-            My Journey
-          </h2>
+            eyebrow="JOURNEY"
+            title="How I got here"
+            lede="From the first MERN project to a published npm package and a shipped desktop app."
+          />
         </Reveal>
-        <div className="relative mt-16">
+        <div className="relative mt-8">
           {/*
-            `bg-linear-to-b`, not the reference's v3 `bg-gradient-to-b`. The v3
-            name is not a Tailwind v4 utility, so copying it would leave the
-            timeline rule with no background at all and no warning.
+            Solid rule, not a gradient. The design system allows a gradient
+            only on hero heading text, so a fading line here would be the one
+            decorative gradient left on the page.
           */}
           <div
             aria-hidden
-            className="absolute top-0 bottom-0 left-4 w-px bg-linear-to-b from-accent via-accent/40 to-transparent md:left-1/2 md:-translate-x-1/2"
+            className="absolute top-0 bottom-0 left-4 w-px bg-accent/30 md:left-1/2 md:-translate-x-1/2"
           />
           <ol className="space-y-12">
             {journey.map((t, i) => (
@@ -334,16 +347,16 @@ export default function AboutPage() {
         aria-labelledby="now-heading"
       >
         <Reveal>
-          <h2
+          <SectionHead
             id="now-heading"
-            className="font-mono text-xs tracking-widest text-mid uppercase"
-          >
-            Currently
-          </h2>
+            eyebrow="NOW"
+            title="What I'm on right now"
+            lede="The work in progress, updated when it changes."
+          />
         </Reveal>
         <Reveal delay={80}>
-          <div className="mt-8 rounded-card border border-line bg-surface p-6">
-            <ul className="space-y-3 font-mono text-xs text-mid">
+          <div className="rounded-card border border-line bg-surface p-6">
+            <ul className="space-y-3 text-sm text-mid">
               {now.map((n) => (
                 <li key={n} className="flex gap-3">
                   <span className="text-accent">▸</span>
@@ -360,17 +373,17 @@ export default function AboutPage() {
         aria-labelledby="beyond-heading"
       >
         <Reveal>
-          <h2
+          <SectionHead
             id="beyond-heading"
-            className="font-mono text-xs tracking-widest text-mid uppercase"
-          >
-            Beyond the code
-          </h2>
+            eyebrow="OFF SCREEN"
+            title="Beyond the code"
+            lede="What keeps the work interesting when the editor is closed."
+          />
         </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
           {beyondCode.map((b, i) => (
             <Reveal key={b.title} delay={i * 70} className="bg-bg p-6">
-              <h3 className="text-sm font-semibold tracking-tight text-hi">
+              <h3 className="text-base font-semibold tracking-tight text-hi">
                 {b.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-mid">{b.body}</p>
@@ -381,35 +394,34 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-shell px-6 py-16">
         <Reveal>
-          <blockquote className="mx-auto max-w-2xl border-l-2 border-accent pl-6 text-lg leading-relaxed text-hi sm:text-xl">
-            &quot;The best code comes from a balanced life and a curious
-            mind.&quot;
+          <blockquote className="mx-auto max-w-[680px] text-center text-3xl font-semibold text-balance text-hi sm:text-4xl">
+            <span aria-hidden className="text-accent">
+              &ldquo;
+            </span>
+            The best code comes from a balanced life and a curious mind.
+            <span aria-hidden className="text-accent">
+              &rdquo;
+            </span>
           </blockquote>
         </Reveal>
       </section>
 
       <section className="mx-auto max-w-shell px-6 py-16">
         <Reveal>
-          <h2 className="text-title font-bold tracking-[-0.02em] text-hi">
+          <h2 className="text-3xl font-semibold tracking-tight text-balance text-hi">
             Want the shorter version?
           </h2>
-          <p className="mt-3 max-w-measure text-sm text-mid">
+          <p className="mt-3 max-w-[560px] text-base text-pretty text-mid">
             The projects page shows the work; the CV has the details. Or just
             ask.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/projects"
-              className="rounded-control border border-accent bg-accent px-5 py-2.5 font-mono text-xs text-[#08110f] transition-colors duration-200 hover:bg-[#5eead4]"
-            >
-              View Projects
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-control border border-line px-5 py-2.5 font-mono text-xs text-hi transition-colors duration-200 hover:border-accent-line hover:text-accent"
-            >
-              Get in touch ↗
-            </Link>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Button as={Link} href="/contact" variant="primary">
+              Start a conversation
+            </Button>
+            <Button as={Link} href="/projects">
+              View projects
+            </Button>
           </div>
         </Reveal>
       </section>
