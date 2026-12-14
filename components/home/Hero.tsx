@@ -53,11 +53,11 @@ export default function Hero() {
                 {/* Raw HTML on purpose: this h1 pairs with the ProfilePage JSON-LD in
                     app/page.tsx and must stay in the server component's SSR payload, so
                     it can never move into HeroAnimated or any "use client" file. */}
-                <h1 className="mt-4 mb-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+                <h1 className="mt-4 mb-4 max-w-170 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
                   Full-stack web products, built end to end.
                 </h1>
 
-                <p className="mb-6 max-w-[680px] text-base text-pretty text-mid">
+                <p className="mb-6 max-w-170 text-base text-pretty text-mid">
                   I design, build and ship the whole product: React and Next.js on
                   the front, Node and Postgres behind it, kept fast under real
                   traffic.

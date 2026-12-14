@@ -54,7 +54,7 @@ export function TaglineReveal() {
       <div className="mx-auto max-w-shell px-6">
         <p
           ref={ref}
-          className="max-w-[680px] text-3xl font-semibold text-balance text-hi sm:text-4xl md:text-5xl"
+          className="max-w-170 text-3xl font-semibold text-balance text-hi sm:text-4xl md:text-5xl"
         >
           {WORDS.map((word, index) => (
             <Fragment key={`${word}-${index}`}>

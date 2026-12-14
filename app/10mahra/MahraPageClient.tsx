@@ -142,15 +142,15 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
                 indexes and a screen reader voices correctly, which an
                 image would not be.
               */}
-              <h1 className="mt-5 mb-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+              <h1 className="mt-5 mb-4 max-w-170 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
                 {MAHRA_NAME}{" "}
                 <span lang="ne">({MAHRA_DEVANAGARI})</span>
               </h1>
 
-              <p className="mb-4 max-w-[680px] text-base text-mid">
+              <p className="mb-4 max-w-170 text-base text-mid">
                 {MAHRA_INTRO[0]}
               </p>
-              <p className="mb-6 max-w-[680px] text-base text-mid">
+              <p className="mb-6 max-w-170 text-base text-mid">
                 {MAHRA_INTRO[1]}
               </p>
 
@@ -291,7 +291,7 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
                     : "Couldn't load release info"}
                 </h2>
 
-                <p className="mx-auto mb-7 max-w-[560px] text-base text-mid">
+                <p className="mx-auto mb-7 max-w-140 text-base text-mid">
                   {releasesRateLimited
                     ? "GitHub API rate limit reached. Please try again in a few minutes — or check releases directly on GitHub."
                     : "Could not reach the GitHub API. Check releases directly on GitHub."}
@@ -327,7 +327,7 @@ export default function MahraPageClient({ data }: { data: MahraPageData }) {
                   No public releases published
                 </h2>
 
-                <p className="mx-auto mb-7 max-w-[560px] text-base text-mid">
+                <p className="mx-auto mb-7 max-w-140 text-base text-mid">
                   The {MAHRA_NAME} project hasn&apos;t published any releases
                   yet. Check the GitLab repository for development progress.
                 </p>

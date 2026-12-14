@@ -276,10 +276,10 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
 
         <header className="mb-8">
           <p className="mb-2 font-mono text-xs text-accent">WRITING</p>
-          <h1 className="max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+          <h1 className="max-w-170 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
             Latest blog posts
           </h1>
-          <p className="mt-3 max-w-[680px] text-base text-pretty text-mid">
+          <p className="mt-3 max-w-170 text-base text-pretty text-mid">
             Essays and notes on web development, software engineering, and the
             things I learn building products.
           </p>

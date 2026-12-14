@@ -172,13 +172,13 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="mt-6 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+              <h1 className="mt-6 max-w-170 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
                 I build systems that behave the same on day one and day one
                 hundred.
               </h1>
             </Reveal>
             <Reveal delay={160}>
-              <div className="mt-8 max-w-[680px] space-y-5 text-base leading-relaxed text-mid">
+              <div className="mt-8 max-w-170 space-y-5 text-base leading-relaxed text-mid">
                 <p>
                   I&apos;m Abhishek Gaire, a full-stack developer based in
                   Pokhara, Nepal. What began as curiosity about how websites
@@ -394,7 +394,7 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-shell px-6 py-16">
         <Reveal>
-          <blockquote className="mx-auto max-w-[680px] text-center text-3xl font-semibold text-balance text-hi sm:text-4xl">
+          <blockquote className="mx-auto max-w-170 text-center text-3xl font-semibold text-balance text-hi sm:text-4xl">
             <span aria-hidden className="text-accent">
               &ldquo;
             </span>
@@ -411,7 +411,7 @@ export default function AboutPage() {
           <h2 className="text-3xl font-semibold tracking-tight text-balance text-hi">
             Want the shorter version?
           </h2>
-          <p className="mt-3 max-w-[560px] text-base text-pretty text-mid">
+          <p className="mt-3 max-w-140 text-base text-pretty text-mid">
             The projects page shows the work; the CV has the details. Or just
             ask.
           </p>

@@ -335,7 +335,7 @@ export default async function BlogDetailPage({
 
           <header className="mb-8">
             <p className="mb-2 font-mono text-xs text-accent">WRITING</p>
-            <h1 className="mb-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+            <h1 className="mb-4 max-w-170 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
               {post.title}
             </h1>
             <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-low">

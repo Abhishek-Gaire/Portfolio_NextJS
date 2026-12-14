@@ -112,7 +112,7 @@ export default async function MahraPrivacyPolicyPage() {
         <article className="max-w-3xl">
           <Reveal>
             <Eyebrow>{MAHRA_NAME} · Privacy Policy</Eyebrow>
-            <h1 className="mt-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+            <h1 className="mt-4 max-w-170 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
               Privacy Policy — {MAHRA_NAME}
             </h1>
             <p className="mt-4 font-mono text-xs text-low">

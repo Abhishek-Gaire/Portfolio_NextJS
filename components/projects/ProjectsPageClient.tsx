@@ -123,7 +123,7 @@ export default function ProjectsPageClient({
   return (
     <>
       <Reveal>
-        <header className="mx-auto mt-12 max-w-[680px] text-center">
+        <header className="mx-auto mt-12 max-w-170 text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-mid">
             <LayoutGrid className="h-3.5 w-3.5 text-accent" />
             Portfolio Collection
@@ -131,7 +131,7 @@ export default function ProjectsPageClient({
           <h1 className="mt-5 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
             My projects
           </h1>
-          <p className="mx-auto mt-4 max-w-[680px] text-base text-pretty text-mid">
+          <p className="mx-auto mt-4 max-w-170 text-base text-pretty text-mid">
             Full-stack applications, backend systems and collaborative work.
             Every card opens a case study with the stack, the problem and what
             shipped.

@@ -23,11 +23,11 @@ export default function ContactCta() {
             <p className="mb-2 font-mono text-xs text-accent">NEXT STEP</p>
             <h2
               id="contact-cta-heading"
-              className="max-w-[680px] text-3xl font-semibold text-balance text-hi sm:text-4xl"
+              className="max-w-170 text-3xl font-semibold text-balance text-hi sm:text-4xl"
             >
               Have something to build?
             </h2>
-            <p className="mt-4 max-w-[560px] text-base text-pretty text-mid">
+            <p className="mt-4 max-w-140 text-base text-pretty text-mid">
               I take on a small number of projects at a time. Tell me what you
               are working on and I will tell you how I would approach it.
             </p>

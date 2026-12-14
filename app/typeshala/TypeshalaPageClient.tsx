@@ -232,15 +232,15 @@ export default function TypeshalaPageClient({
                   screen readers switch voice rather than reading Devanagari with
                   an English voice.
                 */}
-                <h1 className="mt-5 mb-4 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+                <h1 className="mt-5 mb-4 max-w-170 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
                   {TYPESHALA_NAME}{" "}
                   <span lang="ne">({TYPESHALA_DEVANAGARI})</span>
                 </h1>
 
-                <p className="mb-4 max-w-[680px] text-base text-mid">
+                <p className="mb-4 max-w-170 text-base text-mid">
                   {TYPESHALA_INTRO[0]}
                 </p>
-                <p className="mb-4 max-w-[680px] text-base text-mid">
+                <p className="mb-4 max-w-170 text-base text-mid">
                   {TYPESHALA_INTRO[1]}
                 </p>
 
@@ -306,7 +306,7 @@ export default function TypeshalaPageClient({
                   exist", which is a question people ask after the download
                   question, not before it.
                 */}
-                <p className="mt-6 max-w-[680px] text-sm leading-relaxed text-low">
+                <p className="mt-6 max-w-170 text-sm leading-relaxed text-low">
                   {TYPESHALA_INTRO[2]}
                 </p>
               </div>
@@ -457,7 +457,7 @@ export default function TypeshalaPageClient({
                     : "Couldn't load release info"}
                 </h2>
 
-                <p className="mx-auto mb-7 max-w-[560px] text-base text-mid">
+                <p className="mx-auto mb-7 max-w-140 text-base text-mid">
                   {releasesRateLimited
                     ? "GitHub API rate limit reached. Please try again in a few minutes — or check releases directly on GitHub."
                     : "Could not reach the GitHub API. Check releases directly on GitHub."}
@@ -493,7 +493,7 @@ export default function TypeshalaPageClient({
                   No public releases published
                 </h2>
 
-                <p className="mx-auto mb-7 max-w-[560px] text-base text-mid">
+                <p className="mx-auto mb-7 max-w-140 text-base text-mid">
                   The Typeshala project hasn&apos;t published any releases yet.
                   Check the GitLab repository for development progress.
                 </p>

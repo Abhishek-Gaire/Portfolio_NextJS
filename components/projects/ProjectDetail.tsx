@@ -78,7 +78,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             <FlagBadge tone="accent">{project.category}</FlagBadge>
           </div>
 
-          <h1 className="mt-5 max-w-[680px] bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+          <h1 className="mt-5 max-w-170 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
             {project.title}
           </h1>
 

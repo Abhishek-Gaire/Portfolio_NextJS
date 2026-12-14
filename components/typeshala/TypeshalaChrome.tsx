@@ -55,7 +55,7 @@ export function TypeshalaFooter({ issuesUrl }: TypeshalaFooterProps) {
             Want to see more of my work?
           </h2>
 
-          <p className="mb-7 max-w-[560px] text-base text-mid">
+          <p className="mb-7 max-w-140 text-base text-mid">
             Explore my portfolio for more projects, blog posts, and ways to get
             in touch.
           </p>
