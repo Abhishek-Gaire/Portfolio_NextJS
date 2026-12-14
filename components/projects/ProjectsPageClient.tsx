@@ -10,6 +10,8 @@ import {
   LayoutGrid,
   List,
   Search,
+  SearchX,
+  X,
 } from "lucide-react";
 
 import { Github } from "@/components/icons";
@@ -113,21 +115,26 @@ export default function ProjectsPageClient({
     return matchesSearch && matchesCategory;
   });
 
+  const clearFilters = () => {
+    setSearchQuery("");
+    setSelectedCategory("All");
+  };
+
   return (
     <>
       <Reveal>
-        <header className="mx-auto mt-12 max-w-2xl text-center">
+        <header className="mx-auto mt-12 max-w-[680px] text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-mid">
             <LayoutGrid className="h-3.5 w-3.5 text-accent" />
             Portfolio Collection
           </span>
-          <h1 className="mt-5 text-title font-bold tracking-[-0.02em] text-hi">
-            My Projects
+          <h1 className="mt-5 bg-linear-to-r from-white to-[#9b9b9b] bg-clip-text text-4xl font-semibold tracking-tight text-balance text-transparent sm:text-5xl">
+            My projects
           </h1>
-          <p className="mx-auto mt-4 max-w-measure text-[15px] leading-relaxed text-mid">
-            A comprehensive showcase of my development journey, featuring
-            full-stack applications, collaborative projects, and innovative
-            solutions built with modern technologies
+          <p className="mx-auto mt-4 max-w-[680px] text-base text-pretty text-mid">
+            Full-stack applications, backend systems and collaborative work.
+            Every card opens a case study with the stack, the problem and what
+            shipped.
           </p>
         </header>
       </Reveal>
@@ -151,8 +158,18 @@ export default function ProjectsPageClient({
               placeholder="Search projects..."
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              className="h-10 w-full rounded-control border border-line bg-surface pr-3 pl-10 text-sm text-hi transition-colors duration-200 placeholder:text-low hover:border-line-hi focus:border-accent-line"
+              className="h-10 w-full rounded-control border border-line bg-surface pr-10 pl-10 text-sm text-hi transition-colors duration-200 placeholder:text-low hover:border-line-hi focus:border-accent-line"
             />
+            {searchQuery ? (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setSearchQuery("")}
+                className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-control text-low transition-colors duration-200 hover:text-hi"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            ) : null}
           </div>
 
           <div className="flex items-center gap-2">
@@ -200,11 +217,33 @@ export default function ProjectsPageClient({
         </div>
       </Reveal>
 
+      <p aria-live="polite" className="mt-8 font-mono text-xs text-low">
+        {filteredProjects.length} of {projects.length} projects
+      </p>
+
       {filteredProjects.length === 0 ? (
-        <p className="mt-16 text-center text-sm text-mid">
-          No projects match &ldquo;{searchQuery.trim()}&rdquo;
-          {selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}.
-        </p>
+        <div className="mt-4 rounded-card border border-line bg-surface p-10 text-center">
+          <SearchX className="mx-auto size-6 text-low" aria-hidden="true" />
+          <h2 className="mt-4 text-lg font-semibold text-hi">
+            No projects match
+          </h2>
+          <p className="mx-auto mt-2 max-w-sm text-sm text-pretty text-mid">
+            {searchQuery.trim() ? (
+              <>Nothing matches &ldquo;{searchQuery.trim()}&rdquo;</>
+            ) : (
+              <>Nothing matches this filter</>
+            )}
+            {selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}. Try a
+            different search or clear the filters.
+          </p>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="mt-6 inline-flex items-center gap-2 rounded-control border border-line px-4 py-2 text-sm font-semibold text-hi transition-colors duration-200 hover:border-line-hi hover:text-accent"
+          >
+            Clear filters
+          </button>
+        </div>
       ) : (
         <div
           className={cn(
@@ -225,7 +264,7 @@ export default function ProjectsPageClient({
                     <BentoCard interactive clip={false} className="h-full w-full">
                       <div
                         className={cn(
-                          "flex h-full gap-5 p-5",
+                          "flex h-full gap-6 p-6",
                           isList ? "flex-col sm:flex-row" : "flex-col",
                         )}
                       >
@@ -320,7 +359,7 @@ export default function ProjectsPageClient({
                             translateZ={50}
                             className="mb-5 flex items-center justify-between gap-3"
                           >
-                            <h2 className="text-xl font-bold text-hi">
+                            <h2 className="text-xl font-semibold text-hi">
                               <Link
                                 href={`/projects/${project.slug}`}
                                 className="text-left transition-colors duration-200 hover:text-accent"

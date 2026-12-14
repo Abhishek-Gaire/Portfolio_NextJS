@@ -6,16 +6,16 @@ import { getSupabaseServerClient } from "../../lib/supabase/server";
 import type { Project } from "../../types/project";
 
 export const metadata: Metadata = {
-  title: "Projects | Abhishek Gaire",
+  title: "Projects",
   description:
-    "Browse projects in web development and software engineering, including full-stack, backend, and collaboration work.",
+    "Case studies from Abhishek Gaire: full-stack web apps, backend systems, frontend work and collaborations, with the stack and the outcome for each.",
   alternates: {
     canonical: "/projects",
   },
   openGraph: {
     title: "Projects | Abhishek Gaire",
     description:
-      "Browse projects in web development and software engineering, including full-stack, backend, and collaboration work.",
+      "Case studies from Abhishek Gaire: full-stack web apps, backend systems, frontend work and collaborations.",
     url: "/projects",
     type: "website",
   },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Projects | Abhishek Gaire",
     description:
-      "Browse projects in web development and software engineering, including full-stack, backend, and collaboration work.",
+      "Case studies from Abhishek Gaire: full-stack web apps, backend systems, frontend work and collaborations.",
   },
 };
 
