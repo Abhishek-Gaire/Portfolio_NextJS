@@ -4,10 +4,11 @@
  * The <title>, the meta description, the JSON-LD and the visible copy are all
  * rendered from these constants, which is the only reason they cannot drift.
  * They used to: the page listed Android as a shipping platform in its feature
- * grid while the download card right below it said "Not available in latest
- * release", and the footer said "free and open source" while nothing on the
- * page named the license. A crawler reads each of those places separately, so
- * each contradiction became a separate wrong answer.
+ * grid while the download card said "Not available in latest release", and the
+ * footer said "free and open source" while nothing named the license. A
+ * crawler reads each place separately, so each contradiction became a separate
+ * wrong answer. Android now ships an APK on the GitHub releases, so every
+ * claim below includes it.
  *
  * Keep the wording plain and self-contained. AI assistants quote short
  * paragraphs lifted straight out of the HTML, so a sentence that only makes
@@ -57,11 +58,20 @@ export const TYPESHALA_GITHUB_URL =
   "https://github.com/Abhishek-Gaire/Typeshala";
 
 /**
- * Desktop installers are the only ships that exist. Android is built and works
- * (spec 0016) but is not published anywhere, so it is not in this list — see
- * the `status` field in types/typeshala.ts for how the page says so out loud.
+ * Every platform with a published build. Android joined the GitHub releases as
+ * an APK, so it belongs in the same sentence as the desktop installers. The
+ * download cards themselves are driven by PLATFORM_DOWNLOADS in
+ * types/typeshala.ts; these names are for copy, JSON-LD and the social card.
  */
-export const TYPESHALA_PLATFORMS = "Windows, macOS, Linux";
+export const TYPESHALA_PLATFORM_NAMES = [
+  "Windows",
+  "macOS",
+  "Linux",
+  "Android",
+] as const;
+
+/** Sentence form, used in the intro, JSON-LD `operatingSystem` and meta description. */
+export const TYPESHALA_PLATFORMS = "Windows, macOS, Linux and Android";
 
 export type TypeshalaScreenshot = {
   src: string;
@@ -118,12 +128,14 @@ export const TYPESHALA_KEYWORDS = [
   "typeshala for windows",
   "typeshala for mac",
   "typeshala for linux",
+  "typeshala for android",
+  "typeshala apk",
   "नेपाली टाइपिङ",
 ];
 
 /** ~165 characters: the point at which Google stops truncating. */
 export const TYPESHALA_DESCRIPTION =
-  "Free, open-source Nepali and English typing tutor for Windows, macOS and Linux. Practise Preeti, Romanized Nepali and QWERTY typing with lessons and progress stats.";
+  "Free, open-source Nepali and English typing tutor for Windows, macOS, Linux and Android. Practise Preeti, Romanized Nepali and QWERTY with lessons and progress stats.";
 
 /**
  * The first thing on the page, and the paragraph AI assistants quote. One
@@ -155,12 +167,12 @@ export const TYPESHALA_FAQ: TypeshalaFaqEntry[] = [
   {
     question: "What is the Preeti layout, and does Typeshala support it?",
     answer:
-      "Preeti is the traditional Nepali typing layout. You press the key positions you learned on the old tutor and Nepali text appears in Devanagari, the standard Unicode form of the script. Typeshala implements that mapping itself rather than relying on a system font or a Nepali keyboard driver, so Preeti typing works the same on Windows, macOS and Linux.",
+      "Preeti is the traditional Nepali typing layout. You press the key positions you learned on the old tutor and Nepali text appears in Devanagari, the standard Unicode form of the script. Typeshala implements that mapping itself rather than relying on a system font or a Nepali keyboard driver, so Preeti typing works the same on Windows, macOS, Linux and Android.",
   },
   {
-    question: "Can I practise Nepali typing on a Mac or Linux?",
+    question: "Can I practise Nepali typing on a Mac, Linux or Android phone?",
     answer:
-      "Yes. There are native installers for macOS on both Apple Silicon and Intel, and for Linux as AppImage, .deb and .rpm. The Windows builds ship as both an .exe installer and an .msi package. Every platform runs the same lessons, the same Preeti and Romanized layouts, and the same progress tracking.",
+      "Yes. There are native installers for macOS on both Apple Silicon and Intel, and for Linux as AppImage, .deb and .rpm. The Windows builds ship as both an .exe installer and an .msi package, and Android gets an APK attached to each GitHub release, so you can install it without a store. Every platform runs the same lessons, the same Preeti and Romanized layouts, and the same progress tracking.",
   },
   {
     question: "Does Typeshala work offline, and where is my progress stored?",
@@ -178,6 +190,6 @@ export const TYPESHALA_FAQ: TypeshalaFaqEntry[] = [
      */
     question: "How is this different from the classic Typshala?",
     answer:
-      "The classic Typshala was a 16-bit Windows program. On a modern 64-bit Windows machine it needs an emulator or a compatibility layer before it will run at all, and it only runs on Windows. Typeshala is a rewrite: same layout, same drill structure, same progression, but built with Tauri, React and Rust so it is a native app on Windows, macOS and Linux, with speed and accuracy scoring, progress trends, themes and a bilingual interface.",
+      "The classic Typshala was a 16-bit Windows program. On a modern 64-bit Windows machine it needs an emulator or a compatibility layer before it will run at all, and it only runs on Windows. Typeshala is a rewrite: same layout, same drill structure, same progression, but built with Tauri, React and Rust so it is a native app on Windows, macOS, Linux and Android, with speed and accuracy scoring, progress trends, themes and a bilingual interface.",
   },
 ];

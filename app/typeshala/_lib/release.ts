@@ -115,11 +115,11 @@ export function getPlatformAssets(release: GitHubRelease) {
 
   for (const platform of PLATFORM_DOWNLOADS) {
     // Platforms with a manualUrl are distributed outside GitHub releases
-    // (e.g. manually built Android APK) — never match a release asset.
+    // (e.g. a Play Store listing) — never match a release asset.
     if (platform.manualUrl) continue;
-    // An unreleased platform has nothing to match against either. Without this
-    // an `.apk` asset dropped onto a release would silently turn the Android
-    // card back into a live download button.
+    // A platform explicitly marked in-development stays an honest note even if
+    // a stray asset happens to match its pattern. Released platforms — Android
+    // included — fall through and match their assets normally.
     if (platform.status === 'in-development') continue;
     // Empty assetPatterns means "no release-asset distribution", not "match
     // anything" — an empty list previously fell through to find() with a

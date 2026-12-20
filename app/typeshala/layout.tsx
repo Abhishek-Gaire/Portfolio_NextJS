@@ -57,7 +57,7 @@ export const metadata: Metadata = {
         url: "/typeshala/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${TYPESHALA_NAME} (${TYPESHALA_DEVANAGARI}) — free, open-source Nepali and English typing tutor for Windows, macOS and Linux`,
+        alt: `${TYPESHALA_NAME} (${TYPESHALA_DEVANAGARI}) — free, open-source Nepali and English typing tutor for ${TYPESHALA_PLATFORMS}`,
       },
     ],
   },

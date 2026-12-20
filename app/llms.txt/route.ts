@@ -15,6 +15,7 @@ import {
   TYPESHALA_INTRO,
   TYPESHALA_LICENSE,
   TYPESHALA_NAME,
+  TYPESHALA_PLATFORMS,
   TYPESHALA_REPO_URL,
 } from "@/lib/typeshala-content";
 
@@ -39,7 +40,7 @@ ${TYPESHALA_INTRO.join("\n\n")}
 
 ## Links
 
-- [Download](${TYPESHala_SITE_URL}): installers for Windows, macOS and Linux
+- [Download](${TYPESHala_SITE_URL}): installers for ${TYPESHALA_PLATFORMS}
 - [Source (GitLab)](${TYPESHALA_REPO_URL}): source of truth, issues and merge requests
 - [Releases and changelogs](${TYPESHALA_GITHUB_URL}/releases): CI mirror that carries the built installers
 - [License (MIT)](${TYPESHALA_LICENSE})

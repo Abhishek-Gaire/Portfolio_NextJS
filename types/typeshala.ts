@@ -19,16 +19,13 @@ export interface GitHubRelease {
 /**
  * Whether a build is something a visitor can actually download today.
  *
- * This field exists because of a contradiction the page used to ship. The
- * feature grid advertised Android as a supported platform, the download grid
- * rendered an "Android (APK)" card, and that card then said "Not available in
- * latest release" — because the APK is built by hand and published nowhere.
- * Crawlers and AI assistants read those two places independently and produced
- * two different answers to "can I get this on Android?".
- *
- * So the status is data now, stated in the card itself, and the two places are
- * derived from the same array. An unbuilt platform says so; it does not
- * pretend to have a button.
+ * `released` platforms have a live download: either a matching asset on the
+ * latest GitHub release or a manual URL. `in-development` platforms render an
+ * honest note instead of a button — the page used to advertise a platform in
+ * its feature grid while the card below said "Not available in latest
+ * release", and crawlers read the two places independently. Status lives in
+ * the data so both places are derived from one array: if a build is not
+ * published, the card says so out loud.
  */
 export type PlatformStatus = 'released' | 'in-development';
 
@@ -43,9 +40,9 @@ export interface PlatformDownload {
   status?: PlatformStatus;
   /**
    * Manual download URL used INSTEAD of matching a GitHub release asset.
-   * Set for platforms whose builds are distributed outside GitHub releases
-   * (e.g. a manually built Android APK hosted on Drive/Supabase, or a
-   * Play Store listing). Empty/unset = fall back to release matching.
+   * Set for platforms distributed outside GitHub releases (e.g. a Play Store
+   * listing). Empty/unset = fall back to release matching, which is how the
+   * Android APK is published.
    */
   manualUrl?: string;
   /** Button label override, e.g. 'APK'. Defaults to derived asset pattern. */
@@ -111,22 +108,20 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
   },
   {
     /*
-     * Honest about its state, which is the whole point of the status field.
-     * The Android build exists and works (~/Desktop/OpenSource/Typeshala
-     * src-tauri/gen/android, spec 0016 — immersive fullscreen, touch board), but
-     * nothing publishes it: the release CI matrix in .github/workflows/release.yml
-     * has no Android job, there is no Play Store listing and no APK is attached
-     * to a GitHub release. So there is no URL to put in manualUrl and no button
-     * to render. When a signed APK lands somewhere public, set manualUrl and flip
-     * status to 'released' — nothing else needs to change.
+     * The APK is attached to the GitHub releases, so it is matched by asset
+     * pattern like every other platform — no manualUrl, no hardcoded version.
+     * A new release with a new APK picks up its own size, date and download URL
+     * automatically. The `.aab` uploaded alongside it is a bundle for stores,
+     * not an installable file, so `.apk` is the only pattern that matches here.
      */
     platform: 'android',
     label: 'Android',
-    description: 'Touch board build — not published yet',
+    description: 'Android phones — install directly from the APK',
     icon: '🤖',
-    assetPatterns: [],
-    status: 'in-development',
-    installInstructions: 'No APK is published yet. Follow the GitLab project for when one is.',
+    assetPatterns: ['.apk'],
+    downloadLabel: 'APK',
+    installInstructions:
+      'Open the downloaded APK to install. If Android blocks it, allow installs from your browser or file manager when prompted.',
   },
 ];
 

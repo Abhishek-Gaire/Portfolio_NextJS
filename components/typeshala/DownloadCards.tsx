@@ -76,8 +76,8 @@ export function DownloadCard({
   // not be badged as the visitor's recommended platform either.
   const isUnreleased =
     platform.status === "in-development" && !platform.manualUrl;
-  // Manual URL (e.g. a manually built Android APK) takes the place of a
-  // release asset — the card behaves as if a download exists.
+  // A manual URL (e.g. a Play Store listing) takes the place of a release
+  // asset. Android has none: its APK is matched from the GitHub release.
   const downloadUrl =
     asset?.browser_download_url || platform.manualUrl || undefined;
   const hasDownload = !!downloadUrl && !isUnreleased;

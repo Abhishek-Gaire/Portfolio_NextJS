@@ -42,6 +42,8 @@ import {
   TYPESHALA_INTRO,
   TYPESHALA_LICENSE,
   TYPESHALA_NAME,
+  TYPESHALA_PLATFORM_NAMES,
+  TYPESHALA_PLATFORMS,
 } from "@/lib/typeshala-content";
 import type { TypeshalaPageData } from "./_lib/release";
 
@@ -53,9 +55,9 @@ type Feature = {
 
 /**
  * Every tile here describes something a person can use in a build they can
- * download. "Android Support" used to sit in this grid while the Android card
- * under it admitted there was no APK — the grid is the first thing a reader or
- * a crawler skims, so a claim here outranks any correction further down.
+ * download. The platform claim is shared with the rest of the page through
+ * TYPESHALA_PLATFORM_NAMES — a claim here outranks any correction further down,
+ * so it must match the platforms that actually have a release asset.
  */
 const FEATURES: Feature[] = [
   {
@@ -101,7 +103,7 @@ const FEATURES: Feature[] = [
   {
     icon: Wrench,
     title: "Cross-Platform",
-    desc: "Native apps for macOS, Windows, and Linux",
+    desc: `Native apps for ${TYPESHALA_PLATFORMS}`,
   },
 ];
 
@@ -149,8 +151,8 @@ export default function TypeshalaPageClient({
     ].includes(p.platform),
   );
 
-  // Only one mobile platform is left (Android, unreleased), so this grid drops
-  // to a single track — see DownloadGrid's className prop.
+  // The mobile section holds the Android card. Single track, so one released
+  // card does not read as a row that failed to render in a three-column grid.
   const mobilePlatforms = PLATFORM_DOWNLOADS.filter(
     (p) => p.platform === "android",
   );
@@ -253,7 +255,7 @@ export default function TypeshalaPageClient({
                 <div className="mb-6 flex flex-wrap items-center gap-2">
                   <MonoTag accent>Free &amp; open source</MonoTag>
                   <MonoTag>MIT license</MonoTag>
-                  <MonoTag>Windows · macOS · Linux</MonoTag>
+                  <MonoTag>{TYPESHALA_PLATFORM_NAMES.join(" · ")}</MonoTag>
                   <MonoTag>Works offline</MonoTag>
                   <MonoTag>No account needed</MonoTag>
                 </div>

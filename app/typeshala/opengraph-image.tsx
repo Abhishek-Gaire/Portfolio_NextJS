@@ -1,8 +1,13 @@
 import { ImageResponse } from "next/og";
+import {
+  TYPESHALA_NAME,
+  TYPESHALA_PLATFORM_NAMES,
+  TYPESHALA_PLATFORMS,
+} from "@/lib/typeshala-content";
 
 export const runtime = "edge";
 export const alt =
-  "Typeshala — free, open-source Nepali and English typing tutor for Windows, macOS and Linux";
+  `${TYPESHALA_NAME} — free, open-source Nepali and English typing tutor for ${TYPESHALA_PLATFORMS}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -62,7 +67,7 @@ export default async function Image() {
               marginTop: 18,
             }}
           >
-            Typeshala
+            {TYPESHALA_NAME}
           </div>
 
           <div
@@ -105,7 +110,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: "flex", gap: 14 }}>
-            {["Windows", "macOS", "Linux"].map((platform) => (
+            {TYPESHALA_PLATFORM_NAMES.map((platform) => (
               <div
                 key={platform}
                 style={{
