@@ -29,6 +29,20 @@ export { formatBytes, formatDate, matchAssetToPlatform } from "./typeshala";
  * of the public release by the workflow). The `.apk` pattern matches that
  * file today and a signed release APK unchanged if one is ever published.
  */
+/**
+ * macOS install note for both architecture cards.
+ *
+ * Typeshala's equivalent is `xattr -cr /Applications/Typeshala.app`, because it
+ * ships a real .app bundle. 10 Mahra does not: its CI packs the CMake install
+ * tree (bin/nepali_rl_client + share/10mahra) into the dmg, so there is no
+ * /Applications/10 Mahra.app to point at. The quarantine attribute an unsigned
+ * download carries still has to be cleared, so the command targets the folder
+ * the user copies instead. If the macOS build ever becomes an .app bundle, this
+ * collapses back to the Typeshala form.
+ */
+const MACOS_INSTALL_INSTRUCTIONS =
+  "Open the downloaded .dmg, copy the 10 Mahra folder into Applications, then run: xattr -cr '/Applications/10 Mahra'";
+
 export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
   {
     platform: "android",
@@ -47,8 +61,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
     icon: "🍎",
     // v1.0.0: 10mahra-macos-arm64.tar.gz · current CI: 10mahra-macos-arm64.dmg
     assetPatterns: ["macos-arm64"],
-    installInstructions:
-      "Open the downloaded file, then move 10 Mahra into your Applications folder.",
+    installInstructions: MACOS_INSTALL_INSTRUCTIONS,
   },
   {
     platform: "macos-x64",
@@ -58,8 +71,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
     // v1.0.0: 10mahra-macos-intel.tar.gz · current CI: 10mahra-macos-x64.dmg.
     // Bare "x64" is avoided on purpose — it also matches the Windows zip.
     assetPatterns: ["macos-intel", "macos-x64"],
-    installInstructions:
-      "Open the downloaded file, then move 10 Mahra into your Applications folder.",
+    installInstructions: MACOS_INSTALL_INSTRUCTIONS,
   },
   {
     platform: "windows-exe",
