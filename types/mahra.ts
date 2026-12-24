@@ -32,16 +32,15 @@ export { formatBytes, formatDate, matchAssetToPlatform } from "./typeshala";
 /**
  * macOS install note for both architecture cards.
  *
- * Typeshala's equivalent is `xattr -cr /Applications/Typeshala.app`, because it
- * ships a real .app bundle. 10 Mahra does not: its CI packs the CMake install
- * tree (bin/nepali_rl_client + share/10mahra) into the dmg, so there is no
- * /Applications/10 Mahra.app to point at. The quarantine attribute an unsigned
- * download carries still has to be cleared, so the command targets the folder
- * the user copies instead. If the macOS build ever becomes an .app bundle, this
- * collapses back to the Typeshala form.
+ * Since v1.1.3 the macOS CI wraps the build in a real .app bundle —
+ * `10 Mahra.app` (Contents/MacOS, Contents/Resources, plus an Applications
+ * symlink in the dmg for drag-to-install) — so this is the Typeshala form
+ * with quotes for the space. Releases up to v1.1.1 packed the bare CMake
+ * install tree (bin/nepali_rl_client + share/10mahra) instead, which is why
+ * the note used to target a plain `10 Mahra` folder.
  */
 const MACOS_INSTALL_INSTRUCTIONS =
-  "Open the downloaded .dmg, copy the 10 Mahra folder into Applications, then run: xattr -cr '/Applications/10 Mahra'";
+  "Open the downloaded .dmg, drag 10 Mahra into Applications, then run: xattr -cr '/Applications/10 Mahra.app'";
 
 export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
   {
