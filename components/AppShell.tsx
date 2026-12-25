@@ -30,10 +30,10 @@ export default function AppShell({ children, isTypeshalaHost = false, isMahraHos
   // (pre-rewrite) pathname — verified: on 10mahra.* /privacy-policy it
   // returns "/privacy-policy", not "/10mahra/privacy-policy", so neither
   // isStandaloneRoute nor a "/"-only check hides the portfolio chrome
-  // there (it rendered above MahraTopNav: two stacked navs). Typeshala
-  // has no second rewritten route, so its "/" case was sufficient.
+  // there (it rendered above MahraTopNav: two stacked navs). Typeshala has
+  // the same rewritten privacy-policy route on its subdomain.
   const isProductSubdomainRoute =
-    (isTypeshalaHost && pathname === "/") ||
+    (isTypeshalaHost && (pathname === "/" || pathname === "/privacy-policy")) ||
     (isMahraHost && (pathname === "/" || pathname === "/privacy-policy"));
   const hideChrome =
     isAuthRoute || isStandaloneRoute || isProductSubdomainRoute;
