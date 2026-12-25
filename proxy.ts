@@ -142,10 +142,20 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // Typeshala split-domain hosting, same arrangement as 10 Mahra above:
+  // on typeshala.abhishekgaire.com.np, `/` is rewritten to `/typeshala` and
+  // `/privacy-policy` to `/typeshala/privacy-policy`. Every other page route
+  // redirects to the same path on PORTFOLIO_URL.
   if (isTypeshalaHost(host)) {
-    if (pathname === "/") {
+    const rewriteTo =
+      pathname === "/"
+        ? "/typeshala"
+        : pathname === "/privacy-policy"
+          ? "/typeshala/privacy-policy"
+          : null;
+    if (rewriteTo) {
       const url = request.nextUrl.clone();
-      url.pathname = "/typeshala";
+      url.pathname = rewriteTo;
       const rewrite = NextResponse.rewrite(url, {
         request: {
           headers: requestHeaders,

@@ -19,6 +19,10 @@ import {
   TYPESHALA_GITHUB_URL,
   TYPESHALA_SCREENSHOTS,
 } from "@/lib/typeshala-content";
+import {
+  TypeshalaFooter,
+  TypeshalaTopNav,
+} from "@/components/typeshala/TypeshalaChrome";
 
 /**
  * This route is the standalone Typeshala product site: proxy.ts serves it at the
@@ -210,7 +214,9 @@ export default async function TypeshalaLayout({
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <TypeshalaTopNav />
       {children}
+      <TypeshalaFooter />
     </>
   );
 }

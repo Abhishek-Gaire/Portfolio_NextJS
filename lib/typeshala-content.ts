@@ -193,3 +193,88 @@ export const TYPESHALA_FAQ: TypeshalaFaqEntry[] = [
       "The classic Typshala was a 16-bit Windows program. On a modern 64-bit Windows machine it needs an emulator or a compatibility layer before it will run at all, and it only runs on Windows. Typeshala is a rewrite: same layout, same drill structure, same progression, but built with Tauri, React and Rust so it is a native app on Windows, macOS, Linux and Android, with speed and accuracy scoring, progress trends, themes and a bilingual interface.",
   },
 ];
+
+/**
+ * `dateModified` for the privacy policy. ISO form for schema.org; the
+ * human form is rendered from the label below so the two cannot disagree.
+ */
+export const TYPESHALA_PRIVACY_LAST_UPDATED = "2026-12-25";
+export const TYPESHALA_PRIVACY_LAST_UPDATED_LABEL = "25 December 2026";
+
+/**
+ * The privacy policy body for the Typeshala app, rendered by
+ * app/typeshala/privacy-policy/page.tsx.
+ *
+ * Every claim here matches the app's published behavior as described in
+ * this file and on the landing page: fully offline, no accounts, no cloud
+ * sync, no network calls, and all data stored locally on the user's device.
+ * Do not add claims (e.g. specific Android permissions) that have not been
+ * verified against the app source.
+ */
+export type TypeshalaPrivacySection =
+  | { id: string; heading: string; paragraphs: string[]; list?: string[] };
+
+export const TYPESHALA_PRIVACY_SECTIONS: TypeshalaPrivacySection[] = [
+  {
+    id: "what-we-collect",
+    heading: "What we collect",
+    paragraphs: [
+      "Nothing. Typeshala does not collect, store, sell or share personal data. There are no accounts, no analytics, no advertising, no crash reporting and no tracking.",
+    ],
+  },
+  {
+    id: "what-stays-on-your-device",
+    heading: "What stays on your device",
+    paragraphs: [
+      "The app stores a few things locally so it works the way you expect:",
+      "These files stay on your device. Uninstalling the app removes them. Typeshala does not sync your data to a cloud or send it anywhere.",
+    ],
+    list: [
+      "your typing progress, scores and lesson history,",
+      "your settings (such as language, theme and layout preferences),",
+      "nothing else.",
+    ],
+  },
+  {
+    id: "network-access",
+    heading: "Network access",
+    paragraphs: [
+      "Typeshala works entirely offline. The app makes no network calls and does not require an internet connection to use. It does not contact any server, and nothing about how you type is ever transmitted.",
+    ],
+  },
+  {
+    id: "permissions",
+    heading: "Permissions",
+    paragraphs: [
+      "Typeshala does not ask for camera, contacts, location or microphone access. It only uses the storage provided by your operating system to keep your local progress and settings on your device.",
+    ],
+  },
+  {
+    id: "third-party-services",
+    heading: "Third-party services",
+    paragraphs: [
+      "Typeshala does not include third-party SDKs for ads, analytics or tracking. The source code is available publicly under the MIT license, so you can verify how the app works.",
+    ],
+  },
+  {
+    id: "children",
+    heading: "Children",
+    paragraphs: [
+      "Typeshala is suitable for a general audience and does not knowingly collect information from anyone, including children.",
+    ],
+  },
+  {
+    id: "changes",
+    heading: "Changes",
+    paragraphs: [
+      "If a future version changes how data is handled, this policy will be updated before that version is released.",
+    ],
+  },
+  {
+    id: "contact",
+    heading: "Contact",
+    paragraphs: [
+      "Questions about this policy: abhishekgaire@protonmail.com",
+    ],
+  },
+];

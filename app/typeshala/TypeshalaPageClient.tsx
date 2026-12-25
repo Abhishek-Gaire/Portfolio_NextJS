@@ -32,10 +32,6 @@ import {
   ReleaseNotes,
   PreviousRelease,
 } from "@/components/typeshala/ReleaseNotes";
-import {
-  TypeshalaTopNav,
-  TypeshalaFooter,
-} from "@/components/typeshala/TypeshalaChrome";
 import { PLATFORM_DOWNLOADS } from "@/types/typeshala";
 import {
   TYPESHALA_DEVANAGARI,
@@ -197,8 +193,6 @@ export default function TypeshalaPageClient({
     // No page background: the body already paints --color-bg plus the two
     // teal orbs, and an opaque wrapper would cover them.
     <div className="min-h-screen text-hi">
-      <TypeshalaTopNav />
-
       <main>
         {/*
           The stack orbit sits beside the title block rather than at the foot of
@@ -547,8 +541,6 @@ export default function TypeshalaPageClient({
 
         <TypeshalaFaq />
       </main>
-
-      <TypeshalaFooter issuesUrl={issuesUrl} />
     </div>
   );
 }

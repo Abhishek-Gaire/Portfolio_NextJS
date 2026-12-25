@@ -9,6 +9,7 @@ import {
   isTypeshalaHost,
 } from "@/lib/site-urls";
 import { MAHRA_PRIVACY_LAST_UPDATED } from "@/lib/mahra-content";
+import { TYPESHALA_PRIVACY_LAST_UPDATED } from "@/lib/typeshala-content";
 import { getSupabaseServerClient } from "../lib/supabase/server";
 
 /**
@@ -33,6 +34,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: now,
         changeFrequency: "weekly",
         priority: 1,
+      },
+      {
+        // The policy's own "Last updated" date, not `now`: this page changes
+        // only when the policy changes, and stamping it weekly would claim
+        // otherwise.
+        url: `${TYPESHala_SITE_URL}/privacy-policy`,
+        lastModified: new Date(TYPESHALA_PRIVACY_LAST_UPDATED),
+        changeFrequency: "yearly",
+        priority: 0.5,
       },
     ];
   }
@@ -112,6 +122,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // (or a reviewer) signing-posted from the portfolio can find.
       url: `${TEN_MAHRA_SITE_URL}/privacy-policy`,
       lastModified: new Date(MAHRA_PRIVACY_LAST_UPDATED),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      // Canonical home of the Typeshala privacy policy, same reason as the
+      // 10 Mahra policy above.
+      url: `${TYPESHala_SITE_URL}/privacy-policy`,
+      lastModified: new Date(TYPESHALA_PRIVACY_LAST_UPDATED),
       changeFrequency: "yearly",
       priority: 0.5,
     },
